@@ -7,9 +7,9 @@
 
 ///|
 /// A row of a `Table`.
-pub struct TableRow {
-  priv arr : Array[String]
-  priv mut columns : Array[String?]
+struct TableRow {
+  arr : Array[String]
+  mut columns : Array[String?]
 }
 
 ///|
@@ -163,9 +163,9 @@ fn format_number(v : Double) -> String {
 
 ///|
 /// A table of rows and titled columns (p5.Table).
-pub struct Table {
-  priv mut columns : Array[String?]
-  priv rows : Array[TableRow]
+struct Table {
+  mut columns : Array[String?]
+  rows : Array[TableRow]
 }
 
 ///|

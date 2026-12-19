@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/p5/color"
 
 import {
@@ -15,9 +15,7 @@ pub fn palette_lerp(ArrayView[(Color, Double)], Double) -> Color
 // Errors
 
 // Types and methods
-pub struct Color {
-  // private fields
-}
+type Color
 pub fn Color::alpha(Self, max? : Double) -> Double
 pub fn Color::blue(Self, max? : Double) -> Double
 pub fn Color::brightness(Self, max? : Double) -> Double

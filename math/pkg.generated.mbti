@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/p5/math"
 
 import {
@@ -102,9 +102,7 @@ pub fn Matrix2D::shear_x(Self, Double) -> Self
 pub fn Matrix2D::shear_y(Self, Double) -> Self
 pub fn Matrix2D::translate(Self, Double, Double) -> Self
 
-pub struct Noise {
-  // private fields
-}
+type Noise
 pub fn Noise::amp_falloff(Self) -> Double
 pub fn Noise::detail(Self, Int32, falloff? : Double) -> Unit
 pub fn Noise::from_random(Random) -> Self
@@ -113,9 +111,7 @@ pub fn Noise::noise(Self, Double, y? : Double, z? : Double) -> Double
 pub fn Noise::octaves(Self) -> Int32
 pub fn Noise::set_seed(Self, Double) -> Unit
 
-pub struct Random {
-  // private fields
-}
+type Random
 pub fn Random::below(Self, Double) -> Double
 pub fn[T] Random::choice(Self, ArrayView[T]) -> T
 pub fn Random::gaussian(Self, mean? : Double, sd? : Double) -> Double

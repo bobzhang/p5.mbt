@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/p5/font"
 
 import {
@@ -20,9 +20,7 @@ pub suberror FontError {
 pub impl Show for FontError
 
 // Types and methods
-pub struct BezierPath {
-  // private fields
-}
+type BezierPath
 pub fn BezierPath::angle_at_length(Self, Double) -> Double
 pub fn BezierPath::from_commands(ArrayView[PathCmd], ArrayView[Double]) -> Self
 pub fn BezierPath::new(Array[BezierSegment]) -> Self

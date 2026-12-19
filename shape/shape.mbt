@@ -108,12 +108,12 @@ fn Contour::is_empty_path(self : Contour) -> Bool {
 ///|
 /// A shape under construction, built with `begin_shape` / `vertex` /
 /// `end_shape` like p5's `p5.Shape`.
-pub struct Shape {
-  priv contours : Array[Contour]
-  priv mut kind : ShapeKind
-  priv mut bezier_order : Int32
-  priv mut spline_ends : SplineEnds
-  priv mut spline_tightness : Double
+struct Shape {
+  contours : Array[Contour]
+  mut kind : ShapeKind
+  mut bezier_order : Int32
+  mut spline_ends : SplineEnds
+  mut spline_tightness : Double
 }
 
 ///|

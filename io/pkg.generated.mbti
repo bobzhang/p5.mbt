@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/p5/io"
 
 import {
@@ -30,9 +30,7 @@ pub(all) enum Column {
   Title(String)
 }
 
-pub struct Table {
-  // private fields
-}
+type Table
 pub fn Table::add_column(Self, title? : String) -> Unit
 pub fn Table::add_row(Self, row? : TableRow) -> TableRow
 pub fn Table::clear_rows(Self) -> Unit
@@ -62,9 +60,7 @@ pub fn Table::set_string(Self, Int32, Column, String) -> Unit
 pub fn Table::to_csv(Self, separator? : Char) -> String
 pub fn Table::trim(Self, column? : Column) -> Unit
 
-pub struct TableRow {
-  // private fields
-}
+type TableRow
 pub fn TableRow::cells(Self) -> Array[String]
 pub fn TableRow::get(Self, Column) -> String
 pub fn TableRow::get_num(Self, Column) -> Double
@@ -74,9 +70,7 @@ pub fn TableRow::set(Self, Column, String) -> Unit
 pub fn TableRow::set_num(Self, Column, Double) -> Unit
 pub fn TableRow::set_string(Self, Column, String) -> Unit
 
-pub struct Xml {
-  // private fields
-}
+type Xml
 pub fn Xml::add_child(Self, Self) -> Unit
 pub fn Xml::get_attribute_count(Self) -> Int32
 pub fn Xml::get_child(Self, Int32) -> Self?

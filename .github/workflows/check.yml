@@ -55,6 +55,7 @@ jobs:
         run: moon fmt --check
 
       - name: Public interfaces are up to date
+        if: matrix.moonbit == 'pre-release'
         run: |
           moon info --target js
           git diff --exit-code -- '*.mbti' || {

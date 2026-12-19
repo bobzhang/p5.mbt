@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/p5/gif"
 
 import {
@@ -32,9 +32,7 @@ pub(all) enum ColorFormat {
   Rgba4444
 }
 
-pub struct Encoder {
-  // private fields
-}
+type Encoder
 pub fn Encoder::finish(Self) -> Bytes
 pub fn Encoder::new() -> Self
 pub fn Encoder::write_frame(Self, FixedArray[Byte], Int32, Int32, palette? : Array[Array[Int32]], delay? : Double, transparent? : Bool, transparent_index? : Int32, repeat? : Int32, color_depth? : Int32, dispose? : Int32) -> Unit

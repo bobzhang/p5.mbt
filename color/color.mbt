@@ -7,11 +7,11 @@
 
 ///|
 /// A color, stored in the space it was created in.
-pub struct Color {
-  priv mode : ColorMode
-  priv coords : FixedArray[Double]
-  priv mut alpha : Double
-  priv mut default_string : String?
+struct Color {
+  mode : ColorMode
+  coords : FixedArray[Double]
+  mut alpha : Double
+  mut default_string : String?
 }
 
 ///|

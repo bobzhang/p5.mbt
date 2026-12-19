@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/p5/webgl"
 
 import {
@@ -118,9 +118,7 @@ pub(all) enum DrawMode {
   TriangleFan
 }
 
-pub struct Filter2D {
-  // private fields
-}
+type Filter2D
 pub fn Filter2D::new(Double, Double) -> Self
 pub fn Filter2D::pass(Self, String, Double?, (Double, Double), @dom.ImageElement, Double, Double, Double, user? : Shader) -> @dom.ImageElement?
 
