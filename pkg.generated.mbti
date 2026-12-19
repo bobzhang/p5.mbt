@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/p5"
 
 import {
@@ -767,9 +767,7 @@ pub fn P5::with_push(Self, () -> Unit) -> Unit
 pub fn P5::world_to_screen(Self, Double, Double) -> (Double, Double)
 pub impl ImageSource for P5
 
-pub struct PrintWriter {
-  // private fields
-}
+type PrintWriter
 pub fn PrintWriter::clear(Self) -> Unit
 pub fn PrintWriter::close(Self) -> Unit
 pub fn PrintWriter::print(Self, String) -> Unit

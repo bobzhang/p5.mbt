@@ -136,10 +136,10 @@ priv struct Sample {
 
 ///|
 /// A path of cubic segments with arc-length lookup.
-pub struct BezierPath {
-  priv segments : Array[BezierSegment]
-  priv samples : Array[Sample]
-  priv total : Double
+struct BezierPath {
+  segments : Array[BezierSegment]
+  samples : Array[Sample]
+  total : Double
 }
 
 ///|

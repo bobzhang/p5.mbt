@@ -12,11 +12,11 @@ pub(all) enum XmlNode {
 
 ///|
 /// An XML element (p5.XML).
-pub struct Xml {
-  priv mut name : String
-  priv attrs : Array[(String, String)]
-  priv children : Array[XmlNode]
-  priv mut parent : Xml?
+struct Xml {
+  mut name : String
+  attrs : Array[(String, String)]
+  children : Array[XmlNode]
+  mut parent : Xml?
 }
 
 ///|

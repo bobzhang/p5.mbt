@@ -135,10 +135,10 @@ pub fn P5::http_post(
 ///|
 /// Accumulates text and downloads it as a file on `close()` (p5's
 /// `createWriter` / p5.PrintWriter).
-pub struct PrintWriter {
-  priv name : String
-  priv ext : String
-  priv content : StringBuilder
+struct PrintWriter {
+  name : String
+  ext : String
+  content : StringBuilder
 }
 
 ///|

@@ -15,9 +15,9 @@ let masks : FixedArray[Int32] = [
 
 ///|
 /// An animated GIF being written.
-pub struct Encoder {
-  priv out : Array[Byte]
-  priv mut has_init : Bool
+struct Encoder {
+  out : Array[Byte]
+  mut has_init : Bool
 }
 
 ///|

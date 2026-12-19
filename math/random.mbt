@@ -16,10 +16,10 @@ const LCG_M : Double = 4294967296.0
 ///|
 /// A seedable pseudo random number generator, compatible with p5.js
 /// `randomSeed()` / `random()` / `randomGaussian()`.
-pub struct Random {
-  priv mut state : UInt32
-  priv mut gaussian_previous : Bool
-  priv mut y2 : Double
+struct Random {
+  mut state : UInt32
+  mut gaussian_previous : Bool
+  mut y2 : Double
 }
 
 ///|

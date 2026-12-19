@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/p5/shape"
 
 import {
@@ -61,9 +61,7 @@ pub(all) struct Pt {
 }
 pub fn Pt::xy(Double, Double) -> Self
 
-pub struct Shape {
-  // private fields
-}
+type Shape
 pub fn Shape::arc(Self, Double, Double, Double, Double, Double, Double, ArcMode?) -> Unit
 pub fn Shape::begin_contour(Self, kind? : ShapeKind) -> Unit
 pub fn Shape::begin_shape(Self, kind? : ShapeKind) -> Unit

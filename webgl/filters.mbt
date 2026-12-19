@@ -202,11 +202,11 @@ pub fn Renderer3D::filter(
 
 ///|
 /// Runs p5's filter shaders over a 2D canvas on a helper WebGL canvas.
-pub struct Filter2D {
-  priv gl : @gl.GL
-  priv shaders : Map[String, Shader]
-  priv vbuf : @gl.Buffer
-  priv tbuf : @gl.Buffer
+struct Filter2D {
+  gl : @gl.GL
+  shaders : Map[String, Shader]
+  vbuf : @gl.Buffer
+  tbuf : @gl.Buffer
 }
 
 ///|

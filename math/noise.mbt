@@ -18,10 +18,10 @@ const PERLIN_SIZE : Int32 = 4095
 ///|
 /// Perlin noise generator compatible with p5's `noise()`, `noiseDetail()` and
 /// `noiseSeed()`.
-pub struct Noise {
-  priv perlin : FixedArray[Double]
-  priv mut octaves : Int32
-  priv mut amp_falloff : Double
+struct Noise {
+  perlin : FixedArray[Double]
+  mut octaves : Int32
+  mut amp_falloff : Double
 }
 
 ///|
