@@ -106,7 +106,7 @@ pub fn Color::Color(
         [map_channel(c0, 0), map_channel(c1, 1), map_channel(c2, 2)],
         map_channel(a, 3),
       )
-    _ => abort("Color::new expects 1 to 4 values")
+    _ => abort("Color expects 1 to 4 values")
   }
   let default_string = if mode is RGB {
     Some(hex_string(coords[0], coords[1], coords[2], alpha))
