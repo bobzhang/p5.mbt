@@ -34,7 +34,7 @@ pub fn P5::build_shape(
   draw~ : Bool = false,
 ) -> ShapeCollection {
   let real = self.surface
-  let rec = DisplayList::new(
+  let rec = DisplayList(
     self.density,
     real,
     forward?=if draw { Some(real) } else { None },
@@ -66,7 +66,7 @@ pub fn ShapeCollection::begin(
     return
   }
   let real = p.surface
-  let rec = DisplayList::new(
+  let rec = DisplayList(
     p.density,
     real,
     forward?=if draw { Some(real) } else { None },

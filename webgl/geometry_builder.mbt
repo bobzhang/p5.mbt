@@ -14,8 +14,8 @@ let next_builder_id : Ref[Int32] = Ref(0)
 /// Starts collecting drawn shapes into a geometry (`beginGeometry`).
 pub fn Renderer3D::begin_geometry(self : Renderer3D) -> Unit {
   self.push()
-  self.state.model = @math.Matrix::new(4)
-  let g = Geometry::new()
+  self.state.model = @math.Matrix(4)
+  let g = Geometry()
   g.gid = "_p5_GeometryBuilder_\{next_builder_id.val}"
   next_builder_id.val += 1
   self.builder = Some({ geometry: g, })
@@ -30,13 +30,13 @@ pub fn Renderer3D::end_geometry(self : Renderer3D) -> Geometry {
       self.builder = None
       b.geometry
     }
-    None => Geometry::new()
+    None => Geometry()
   }
 }
 
 ///|
 fn is_identity(m : @math.Matrix) -> Bool {
-  let id = @math.Matrix::new(4)
+  let id = @math.Matrix(4)
   for i in 0..<16 {
     if m.get(i) != id.get(i) {
       return false
@@ -56,7 +56,7 @@ fn Renderer3D::builder_add(
   let out = b.geometry
   let model = self.state.model
   let has_transform = !is_identity(model)
-  let normal_m = @math.Matrix::new(3)
+  let normal_m = @math.Matrix(3)
   if has_transform {
     ignore(normal_m.inverse_transpose4x4(model))
   }
@@ -64,7 +64,7 @@ fn Renderer3D::builder_add(
   for v in input.vertices {
     if has_transform {
       let (x, y, z, _) = model.multiply_vec4(v.x, v.y, v.z, 1)
-      out.vertices.push(Vec3::new(x, y, z))
+      out.vertices.push(Vec3(x, y, z))
     } else {
       out.vertices.push(v)
     }
@@ -73,7 +73,7 @@ fn Renderer3D::builder_add(
     if has_transform {
       let m = (i : Int32) => normal_m.get(i)
       out.vertex_normals.push(
-        Vec3::new(
+        Vec3(
           0.0 + m(0) * n.x + m(3) * n.y + m(6) * n.z,
           0.0 + m(1) * n.x + m(4) * n.y + m(7) * n.z,
           0.0 + m(2) * n.x + m(5) * n.y + m(8) * n.z,

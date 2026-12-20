@@ -177,7 +177,7 @@ pub fn Renderer3D::filter(
   self.push()
   let cam = match target_fb {
     Some(fb) => fb_camera(fb.width, fb.height)
-    None => Camera::new(self.width, self.height)
+    None => Camera(self.width, self.height)
   }
   self.set_camera(cam)
   self.reset_matrix()
@@ -211,7 +211,7 @@ struct Filter2D {
 
 ///|
 /// A helper of `w × h` pixels (p5 sizes it in CSS pixels).
-pub fn Filter2D::new(w : Double, h : Double) -> Filter2D {
+pub fn Filter2D::Filter2D(w : Double, h : Double) -> Filter2D {
   let canvas = @dom.create_canvas(w, h, 1, "", false)
   let gl = @gl.create_plain_context(canvas)
   let vbuf = @gl.create_buffer(gl)

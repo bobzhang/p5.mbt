@@ -35,7 +35,7 @@ pub fn to_uint32(value : Double) -> UInt32 {
 
 ///|
 /// Creates a generator with the given seed.
-pub fn Random::new(seed : Double) -> Random {
+pub fn Random::Random(seed : Double) -> Random {
   { state: to_uint32(seed), gaussian_previous: false, y2: 0, }
 }
 
@@ -51,7 +51,7 @@ pub fn Random::set_seed(self : Random, seed : Double) -> Unit {
 ///
 /// ```mbt check
 /// test {
-///   let r = @math.Random::new(99)
+///   let r = @math.Random(99)
 ///   // Same as `randomSeed(99); random()` in p5.js
 ///   inspect(
 ///     r.next(),

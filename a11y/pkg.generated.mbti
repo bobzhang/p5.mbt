@@ -44,6 +44,7 @@ pub struct Ingredients {
   mut stroke : String
   // private fields
 }
+pub fn Ingredients::Ingredients() -> Self
 pub fn Ingredients::add(Self, String, Entry) -> Unit
 pub fn Ingredients::background(Self, FixedArray[Double]) -> Unit
 pub fn Ingredients::changed(Self) -> Bool
@@ -51,7 +52,6 @@ pub fn Ingredients::count(Self) -> Int32
 pub fn Ingredients::fill_color(Self, FixedArray[Double]) -> Unit
 pub fn Ingredients::grid_map(Self, String) -> String
 pub fn Ingredients::grid_summary_and_details(Self, String, String, String) -> (String, String)
-pub fn Ingredients::new() -> Self
 pub fn Ingredients::stroke_color(Self, FixedArray[Double]) -> Unit
 pub fn Ingredients::text_details(Self, String) -> String
 pub fn Ingredients::text_list(Self, String) -> String

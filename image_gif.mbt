@@ -8,7 +8,7 @@ fn Image::load_gif_bytes(
   self : Image,
   bytes : Bytes,
 ) -> Unit raise @gif.GifError {
-  let reader = @gif.Reader::new(bytes)
+  let reader = @gif.Reader(bytes)
   let w = reader.width
   let h = reader.height
   self.width = w.to_double()
@@ -242,7 +242,7 @@ fn encode_frames(
       }
     }
   }
-  let enc = @gif.Encoder::new()
+  let enc = @gif.Encoder()
   let mut prev : FixedArray[Byte] = []
   for i, f in frames {
     let n = width * height

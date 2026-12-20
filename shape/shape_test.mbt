@@ -5,7 +5,7 @@ fn cmds(s : @shape.Shape) -> String {
 
 ///|
 test "primitives" {
-  let s = @shape.Shape::new()
+  let s = @shape.Shape()
   s.begin_shape()
   s.line(0, 0, 10, 10)
   s.end_shape()
@@ -30,7 +30,7 @@ test "primitives" {
 
 ///|
 test "polyline batching and closing" {
-  let s = @shape.Shape::new()
+  let s = @shape.Shape()
   s.begin_shape()
   s.vertex(0, 0)
   s.vertex(1, 0)
@@ -45,7 +45,7 @@ test "polyline batching and closing" {
 
 ///|
 test "bezier vertices" {
-  let s = @shape.Shape::new()
+  let s = @shape.Shape()
   s.begin_shape()
   s.bezier_vertex(0, 0)
   s.bezier_vertex(10, 0)
@@ -77,7 +77,7 @@ test "bezier vertices" {
 
 ///|
 test "spline vertices" {
-  let s = @shape.Shape::new()
+  let s = @shape.Shape()
   s.begin_shape()
   s.spline_vertex(0, 0)
   s.spline_vertex(6, 6)
@@ -128,7 +128,7 @@ test "spline vertices" {
 
 ///|
 test "contours" {
-  let s = @shape.Shape::new()
+  let s = @shape.Shape()
   s.begin_shape()
   s.vertex(0, 0)
   s.vertex(10, 0)
@@ -158,7 +158,7 @@ test "contours" {
 
 ///|
 test "shape kinds" {
-  let s = @shape.Shape::new()
+  let s = @shape.Shape()
   s.begin_shape(kind=Triangles)
   for p in [(0.0, 0.0), (1, 0), (0, 1), (5, 5), (6, 5), (5, 6)] {
     s.vertex(p.0, p.1)
@@ -211,7 +211,7 @@ test "shape kinds" {
 
 ///|
 test "arc paths" {
-  let s = @shape.Shape::new()
+  let s = @shape.Shape()
   s.arc(0, 0, 20, 20, 0, @math.HALF_PI, Some(Pie))
   let paths = s.to_paths()
   debug_inspect(
@@ -264,7 +264,7 @@ test "curve evaluation" {
 
 ///|
 test "to_vertices skips an unfinished Bezier segment" {
-  let s = @shape.Shape::new()
+  let s = @shape.Shape()
   s.begin_shape()
   s.vertex(0, 0)
   s.bezier_vertex(10, 0)

@@ -33,14 +33,14 @@ pub struct Camera {
 
 ///|
 /// A camera for a `width × height` view with p5's default settings.
-pub fn Camera::new(width : Double, height : Double) -> Camera {
+pub fn Camera::Camera(width : Double, height : Double) -> Camera {
   let c : Camera = {
     width,
     height,
     camera_type_default: true,
     use_line_perspective: true,
-    camera_matrix: @math.Matrix::new(4),
-    proj_matrix: @math.Matrix::new(4),
+    camera_matrix: @math.Matrix(4),
+    proj_matrix: @math.Matrix(4),
     y_scale: 1,
     eye_x: 0,
     eye_y: 0,
@@ -295,7 +295,7 @@ fn Camera::local_axes(self : Camera) -> (Vec3, Vec3, Vec3) {
     y1 /= ymag
     y2 /= ymag
   }
-  (Vec3::new(x0, x1, x2), Vec3::new(y0, y1, y2), Vec3::new(z0, z1, z2))
+  (Vec3(x0, x1, x2), Vec3(y0, y1, y2), Vec3(z0, z1, z2))
 }
 
 ///|
@@ -432,7 +432,7 @@ fn Camera::rotate_view(
   let cx = self.center_x - self.eye_x
   let cy = self.center_y - self.eye_y
   let cz = self.center_z - self.eye_z
-  let r = @math.Matrix::new(4).rotate(a, x, y, z)
+  let r = @math.Matrix(4).rotate(a, x, y, z)
   let m = (i : Int32) => r.get(i)
   let rx = cx * m(0) + cy * m(4) + cz * m(8) + self.eye_x
   let ry = cx * m(1) + cy * m(5) + cz * m(9) + self.eye_y
@@ -463,14 +463,14 @@ pub fn Camera::orbit(
   d_phi : Double,
   d_radius : Double,
 ) -> Unit {
-  let diff = Vec3::new(
+  let diff = Vec3(
     self.eye_x - self.center_x,
     self.eye_y - self.center_y,
     self.eye_z - self.center_z,
   )
   let mut radius = js_hypot3(diff.x, diff.y, diff.z)
   let front = diff.copy().normalize_()
-  let up = Vec3::new(self.up_x, self.up_y, self.up_z).normalize_()
+  let up = Vec3(self.up_x, self.up_y, self.up_z).normalize_()
   let side = up.cross(front).normalize_()
   let vertical = side.cross(up)
   radius *= @cmath.pow(10, d_radius)

@@ -65,7 +65,7 @@ fn P5::noise_generator(self : P5) -> Noise {
   match self.noise_gen {
     Some(n) => n
     None => {
-      let n = Noise::from_random(Random::new(self.rng.next() * 4294967296.0))
+      let n = Noise::from_random(Random(self.rng.next() * 4294967296.0))
       self.noise_gen = Some(n)
       n
     }
@@ -98,7 +98,7 @@ pub fn P5::noise_detail(
 pub fn P5::noise_seed(self : P5, seed : Double) -> Unit {
   match self.noise_gen {
     Some(n) => n.set_seed(seed)
-    None => self.noise_gen = Some(Noise::new(seed))
+    None => self.noise_gen = Some(Noise(seed))
   }
 }
 

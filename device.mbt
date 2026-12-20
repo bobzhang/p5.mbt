@@ -17,7 +17,7 @@ priv struct Motion {
 }
 
 ///|
-fn Motion::new() -> Motion {
+fn Motion::Motion() -> Motion {
   {
     start_x: 0,
     start_y: 0,

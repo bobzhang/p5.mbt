@@ -8,7 +8,7 @@ pub struct Recorder {
 
 ///|
 /// Creates an empty recorder.
-pub fn Recorder::new() -> Recorder {
+pub fn Recorder::Recorder() -> Recorder {
   { log: [], font_size: 12, }
 }
 

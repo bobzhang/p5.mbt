@@ -46,7 +46,7 @@ fn default_maxes_map() -> Map[ColorMode, @color.ColorMaxes] {
 }
 
 ///|
-fn State::new() -> State {
+fn State::State() -> State {
   {
     fill: Some(Color::rgb(255, 255, 255)),
     fill_set: false,

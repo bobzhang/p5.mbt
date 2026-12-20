@@ -29,7 +29,7 @@ pub fn parse_obj(
   text : String,
   materials~ : Map[String, Material] = Map([]),
 ) -> Geometry {
-  let model = Geometry::new()
+  let model = Geometry()
   let mut current : String? = None
   let face_materials : Array[String?] = []
   let mut colored = false
@@ -45,7 +45,7 @@ pub fn parse_obj(
     match tokens[0] {
       "usemtl" => current = tokens.get(1)
       "v" | "vn" => {
-        let v = Vec3::new(
+        let v = Vec3(
           js_parse_float(tokens.get(1).unwrap_or("")),
           js_parse_float(tokens.get(2).unwrap_or("")),
           js_parse_float(tokens.get(3).unwrap_or("")),
@@ -89,7 +89,7 @@ pub fn parse_obj(
                 }
                 match at(vns, parts.get(2).unwrap_or(0)) {
                   Some(n) => model.vertex_normals.push(n.copy())
-                  None => model.vertex_normals.push(Vec3::new(0, 0, 0))
+                  None => model.vertex_normals.push(Vec3(0, 0, 0))
                 }
                 used[key] = idx
                 face.push(idx)
@@ -163,16 +163,16 @@ extern "js" fn utf8_decode(data : FixedArray[Byte]) -> String =
 ///|
 /// Parses an STL file (binary or ASCII).
 pub fn parse_stl(data : FixedArray[Byte]) -> Geometry {
-  let model = Geometry::new()
+  let model = Geometry()
   if stl_is_binary(data) {
     let f = stl_binary_floats(data)
     let faces = f.length() / 12
     for face in 0..<faces {
       let b = face * 12
-      let n = Vec3::new(f[b], f[b + 1], f[b + 2])
+      let n = Vec3(f[b], f[b + 1], f[b + 2])
       for i in 1..<=3 {
         model.vertices.push(
-          Vec3::new(f[b + i * 3], f[b + i * 3 + 1], f[b + i * 3 + 2]),
+          Vec3(f[b + i * 3], f[b + i * 3 + 1], f[b + i * 3 + 2]),
         )
         model.vertex_normals.push(n)
       }
@@ -196,7 +196,7 @@ pub fn parse_stl(data : FixedArray[Byte]) -> Geometry {
     let p0 = parts[0]
     let p1 = parts.get(1).unwrap_or("")
     let normal = () => {
-      let n = Vec3::new(
+      let n = Vec3(
         js_parse_float(parts.get(2).unwrap_or("")),
         js_parse_float(parts.get(3).unwrap_or("")),
         js_parse_float(parts.get(4).unwrap_or("")),
@@ -223,7 +223,7 @@ pub fn parse_stl(data : FixedArray[Byte]) -> Geometry {
       "vertex" =>
         if p0 == "vertex" {
           model.vertices.push(
-            Vec3::new(
+            Vec3(
               js_parse_float(p1),
               js_parse_float(parts.get(2).unwrap_or("")),
               js_parse_float(parts.get(3).unwrap_or("")),
@@ -275,7 +275,7 @@ pub fn Geometry::normalize(self : Geometry) -> Geometry {
       max.z = max.z.max(v.z)
       min.z = min.z.min(v.z)
     }
-    let center = Vec3::new(
+    let center = Vec3(
       max.x + (min.x - max.x) * 0.5,
       max.y + (min.y - max.y) * 0.5,
       max.z + (min.z - max.z) * 0.5,

@@ -89,7 +89,7 @@ priv struct Primitive {
 }
 
 ///|
-fn Primitive::new(kind : PrimKind, vertices : Array[Pt]) -> Primitive {
+fn Primitive::Primitive(kind : PrimKind, vertices : Array[Pt]) -> Primitive {
   { kind, vertices, closing: false, spline_ends: Include, spline_tightness: 0, }
 }
 
@@ -118,7 +118,7 @@ struct Shape {
 
 ///|
 /// Creates an empty shape.
-pub fn Shape::new() -> Shape {
+pub fn Shape::Shape() -> Shape {
   {
     contours: [],
     kind: Path,
@@ -254,7 +254,7 @@ fn Shape::general_vertex(self : Shape, flavor : Int32, p : Pt) -> Unit {
       QuadStrip => QuadStripP
     }
   }
-  self.add_primitive(Primitive::new(kind, [p]))
+  self.add_primitive(Primitive(kind, [p]))
 }
 
 ///|
@@ -267,7 +267,7 @@ fn Shape::vertex_closing(self : Shape, p : Pt, is_closing : Bool) -> Unit {
       last.vertices.push(p)
       return
     }
-    let seg = Primitive::new(LineSegment, [p])
+    let seg = Primitive(LineSegment, [p])
     seg.closing = is_closing
     contour.primitives.push(seg)
     return
@@ -379,9 +379,7 @@ pub fn Shape::arc(
   let cy = y + h / 2
   let s = Pt::xy(cx + w / 2 * @cmath.cos(start), cy + h / 2 * @cmath.sin(start))
   let e = Pt::xy(cx + w / 2 * @cmath.cos(stop), cy + h / 2 * @cmath.sin(stop))
-  self.add_primitive(
-    Primitive::new(ArcP(x, y, w, h, start, stop, mode), [s, e]),
-  )
+  self.add_primitive(Primitive(ArcP(x, y, w, h, start, stop, mode), [s, e]))
   self.end_shape()
 }
 
@@ -395,7 +393,7 @@ pub fn Shape::ellipse(
   h : Double,
 ) -> Unit {
   self.add_primitive(
-    Primitive::new(EllipseP(x, y, w, h), [Pt::xy(x + w / 2, y + h / 2)]),
+    Primitive(EllipseP(x, y, w, h), [Pt::xy(x + w / 2, y + h / 2)]),
   )
 }
 
@@ -410,13 +408,13 @@ pub fn Shape::rect(
   h : Double,
   radii? : (Double, Double, Double, Double),
 ) -> Unit {
-  self.add_primitive(Primitive::new(RectP(x, y, w, h, radii), [Pt::xy(x, y)]))
+  self.add_primitive(Primitive(RectP(x, y, w, h, radii), [Pt::xy(x, y)]))
 }
 
 ///|
 /// Adds a point primitive.
 pub fn Shape::point(self : Shape, x : Double, y : Double) -> Unit {
-  self.add_primitive(Primitive::new(PointP, [Pt::xy(x, y)]))
+  self.add_primitive(Primitive(PointP, [Pt::xy(x, y)]))
 }
 
 ///|
@@ -428,7 +426,7 @@ pub fn Shape::line(
   x2 : Double,
   y2 : Double,
 ) -> Unit {
-  self.add_primitive(Primitive::new(LineP, [Pt::xy(x1, y1), Pt::xy(x2, y2)]))
+  self.add_primitive(Primitive(LineP, [Pt::xy(x1, y1), Pt::xy(x2, y2)]))
 }
 
 ///|
@@ -443,7 +441,7 @@ pub fn Shape::triangle(
   y3 : Double,
 ) -> Unit {
   self.add_primitive(
-    Primitive::new(TriangleP, [Pt::xy(x1, y1), Pt::xy(x2, y2), Pt::xy(x3, y3)]),
+    Primitive(TriangleP, [Pt::xy(x1, y1), Pt::xy(x2, y2), Pt::xy(x3, y3)]),
   )
 }
 
@@ -461,7 +459,7 @@ pub fn Shape::quad(
   y4 : Double,
 ) -> Unit {
   self.add_primitive(
-    Primitive::new(QuadP, [
+    Primitive(QuadP, [
       Pt::xy(x1, y1),
       Pt::xy(x2, y2),
       Pt::xy(x3, y3),

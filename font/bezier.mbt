@@ -20,7 +20,12 @@ pub struct BezierSegment {
 }
 
 ///|
-pub fn BezierSegment::new(a : Pt, b : Pt, c : Pt, d : Pt) -> BezierSegment {
+pub fn BezierSegment::BezierSegment(
+  a : Pt,
+  b : Pt,
+  c : Pt,
+  d : Pt,
+) -> BezierSegment {
   { a, b, c, d, total: None, }
 }
 
@@ -143,7 +148,7 @@ struct BezierPath {
 }
 
 ///|
-pub fn BezierPath::new(segments : Array[BezierSegment]) -> BezierPath {
+pub fn BezierPath::BezierPath(segments : Array[BezierSegment]) -> BezierPath {
   let samples : Array[Sample] = []
   if segments.is_empty() {
     return { segments, samples, total: @double.not_a_number, }
@@ -259,7 +264,7 @@ pub fn BezierPath::from_commands(
       L => {
         let p = { x: crds[k], y: crds[k + 1], }
         if p.x != last.x || p.y != last.y {
-          segments.push(BezierSegment::new(last, last, p, p))
+          segments.push(BezierSegment(last, last, p, p))
         }
         last = p
         k += 2
@@ -269,7 +274,7 @@ pub fn BezierPath::from_commands(
         let y1 = crds[k + 1]
         let p = { x: crds[k + 2], y: crds[k + 3], }
         segments.push(
-          BezierSegment::new(
+          BezierSegment(
             last,
             {
               x: last.x + 2.0 / 3.0 * (x1 - last.x),
@@ -288,7 +293,7 @@ pub fn BezierPath::from_commands(
       C => {
         let p = { x: crds[k + 4], y: crds[k + 5], }
         segments.push(
-          BezierSegment::new(
+          BezierSegment(
             last,
             { x: crds[k], y: crds[k + 1], },
             { x: crds[k + 2], y: crds[k + 3], },
@@ -300,11 +305,11 @@ pub fn BezierPath::from_commands(
       }
       Z =>
         if hypot(last.x - first.x, last.y - first.y) > 0 {
-          segments.push(BezierSegment::new(last, last, first, first))
+          segments.push(BezierSegment(last, last, first, first))
         }
     }
   }
-  BezierPath::new(segments)
+  BezierPath(segments)
 }
 
 ///|

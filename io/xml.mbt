@@ -28,7 +28,7 @@ pub suberror XmlError {
 
 ///|
 /// Creates an empty element (`<root/>` by default, as in p5).
-pub fn Xml::new(name~ : String = "root") -> Xml {
+pub fn Xml::Xml(name~ : String = "root") -> Xml {
   { name, attrs: [], children: [], parent: None, }
 }
 
@@ -186,7 +186,7 @@ pub fn Xml::parse(text : String) -> Xml raise XmlError {
       }
     } else if s[i] == '<' {
       i += 1
-      let el = Xml::new(name=read_name())
+      let el = Xml(name=read_name())
       if el.name.is_empty() {
         raise XmlError("Invalid tag at offset \{i}")
       }

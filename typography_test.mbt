@@ -1,6 +1,6 @@
 ///|
 fn text_sketch() -> (@p5.P5, @p5.Recorder) {
-  let rec = @p5.Recorder::new()
+  let rec = @p5.Recorder()
   let p = @p5.P5::headless(rec, 200, 200)
   ignore(rec.take())
   (p, rec)

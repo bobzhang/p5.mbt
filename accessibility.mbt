@@ -69,7 +69,7 @@ fn P5::ingredients(self : P5) -> @a11y.Ingredients {
   match self.extras.outputs {
     Some(i) => i
     None => {
-      let i = @a11y.Ingredients::new()
+      let i = @a11y.Ingredients()
       self.extras.outputs = Some(i)
       i
     }

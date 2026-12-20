@@ -11,7 +11,7 @@ pub struct Vec3 {
 }
 
 ///|
-pub fn Vec3::new(x : Double, y : Double, z : Double) -> Vec3 {
+pub fn Vec3::Vec3(x : Double, y : Double, z : Double) -> Vec3 {
   { x, y, z, }
 }
 

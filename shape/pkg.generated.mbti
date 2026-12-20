@@ -62,6 +62,7 @@ pub(all) struct Pt {
 pub fn Pt::xy(Double, Double) -> Self
 
 type Shape
+pub fn Shape::Shape() -> Self
 pub fn Shape::arc(Self, Double, Double, Double, Double, Double, Double, ArcMode?) -> Unit
 pub fn Shape::begin_contour(Self, kind? : ShapeKind) -> Unit
 pub fn Shape::begin_shape(Self, kind? : ShapeKind) -> Unit
@@ -73,7 +74,6 @@ pub fn Shape::end_shape(Self, mode? : CloseMode) -> Unit
 pub fn Shape::first_contour_kind(Self) -> ShapeKind
 pub fn Shape::kind(Self) -> ShapeKind
 pub fn Shape::line(Self, Double, Double, Double, Double) -> Unit
-pub fn Shape::new() -> Self
 pub fn Shape::point(Self, Double, Double) -> Unit
 pub fn Shape::quad(Self, Double, Double, Double, Double, Double, Double, Double, Double) -> Unit
 pub fn Shape::rect(Self, Double, Double, Double, Double, radii? : (Double, Double, Double, Double)) -> Unit

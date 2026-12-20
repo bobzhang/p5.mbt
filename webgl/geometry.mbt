@@ -57,7 +57,10 @@ pub struct VertexProperty {
 let next_geometry_id : Ref[Int32] = Ref(0)
 
 ///|
-pub fn Geometry::new(detail_x~ : Int32 = 1, detail_y~ : Int32 = 1) -> Geometry {
+pub fn Geometry::Geometry(
+  detail_x~ : Int32 = 1,
+  detail_y~ : Int32 = 1,
+) -> Geometry {
   let id = next_geometry_id.val
   next_geometry_id.val += 1
   {
@@ -139,7 +142,7 @@ pub fn Geometry::compute_normals(
     KeepConnections => {
       self.vertex_normals.clear()
       for _ in self.vertices {
-        self.vertex_normals.push(Vec3::new(0, 0, 0))
+        self.vertex_normals.push(Vec3(0, 0, 0))
       }
       for f, face in self.faces {
         let n = self.face_normal(f)
@@ -172,7 +175,7 @@ pub fn Geometry::compute_normals(
           }
         }
       }
-      let smooth = unique.map(_ => Vec3::new(0, 0, 0))
+      let smooth = unique.map(_ => Vec3(0, 0, 0))
       for f, face in self.faces {
         let n = self.face_normal(f)
         let (a, b, c) = face
@@ -266,7 +269,7 @@ pub fn Geometry::edges_to_vertices(
     let from_color = self.stroke_color(curr.0)
     let to_color = self.stroke_color(curr.1)
     let dir = if is_point {
-      Vec3::new(0, 1, 0)
+      Vec3(0, 1, 0)
     } else {
       end.copy().sub_(begin).normalize_()
     }

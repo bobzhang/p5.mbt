@@ -93,7 +93,7 @@ priv struct Tess {
 }
 
 ///|
-fn Tess::new(stride : Int32) -> Tess {
+fn Tess::Tess(stride : Int32) -> Tess {
   let t : Tess = {
     e_next: [],
     e_sym: [],
@@ -1903,7 +1903,7 @@ pub fn libtess_triangulate(
   contours : Array[Array[FixedArray[Double]]],
   stride : Int32,
 ) -> Array[Double] {
-  let t = Tess::new(stride)
+  let t = Tess(stride)
   // gluTessNormal: (0, 0, 1) when every vertex has the same z
   let z = contours.get(0).bind(c => c.get(0)).map(a => a[2])
   let mut all_same_z = true

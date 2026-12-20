@@ -154,7 +154,7 @@ fn P5::draw_debug_mode(self : P5) -> Unit {
     }
     self.push()
     self.stroke(stroke)
-    r.set_model_matrix(@math.Matrix::new(4))
+    r.set_model_matrix(@math.Matrix(4))
     let spacing = size / divs.to_double()
     let half = size / 2
     for q in 0..<=divs {
@@ -169,7 +169,7 @@ fn P5::draw_debug_mode(self : P5) -> Unit {
   }
   if self.extras.debug_axes is Some((size, x, y, z)) {
     self.push()
-    r.set_model_matrix(@math.Matrix::new(4))
+    r.set_model_matrix(@math.Matrix(4))
     self.stroke_weight(2)
     self.stroke((255, 0, 0))
     self.debug_line(x, y, z, x + size, y, z)
@@ -230,7 +230,7 @@ pub fn P5::load_shader(
   frag_url : String,
   on_load? : (@webgl.Shader) -> Unit,
 ) -> @webgl.Shader {
-  let s = @webgl.Shader::new("", "")
+  let s = @webgl.Shader("", "")
   let vert = Ref(None)
   let frag = Ref(None)
   let finish = () => {
@@ -259,7 +259,7 @@ pub fn P5::load_filter_shader(
   frag_url : String,
   on_load? : (@webgl.Shader) -> Unit,
 ) -> @webgl.Shader {
-  let s = @webgl.Shader::new("", "")
+  let s = @webgl.Shader("", "")
   self.load_text(frag_url, on_load=t => {
     s.set_sources(@webgl.filter_vertex_source(t), t)
     if on_load is Some(cb) {
@@ -413,7 +413,7 @@ pub fn Font::text_to_model(
     simplify_threshold~,
   )
   if contours.is_empty() {
-    return @webgl.Geometry::new()
+    return @webgl.Geometry()
   }
   let built = p.build_geometry(() => {
     p.begin_shape()
@@ -426,7 +426,7 @@ pub fn Font::text_to_model(
     }
     p.end_shape(mode=Close)
   })
-  guard built is Some(geom) else { return @webgl.Geometry::new() }
+  guard built is Some(geom) else { return @webgl.Geometry() }
   if extrude == 0 {
     return geom
   }
@@ -462,7 +462,7 @@ pub fn Font::text_to_model(
       }
     }
   }
-  let out = @webgl.Geometry::new()
+  let out = @webgl.Geometry()
   let half = extrude * 0.5
   for _, list in seen {
     guard list.length() == 1 else { continue }
@@ -481,13 +481,13 @@ pub fn Font::text_to_model(
       continue
     }
     let fa = out.vertices.length()
-    out.vertices.push(@webgl.Vec3::new(va.x, va.y, va.z + half))
+    out.vertices.push(@webgl.Vec3(va.x, va.y, va.z + half))
     let fb = out.vertices.length()
-    out.vertices.push(@webgl.Vec3::new(vb.x, vb.y, vb.z + half))
+    out.vertices.push(@webgl.Vec3(vb.x, vb.y, vb.z + half))
     let ba = out.vertices.length()
-    out.vertices.push(@webgl.Vec3::new(va.x, va.y, va.z - half))
+    out.vertices.push(@webgl.Vec3(va.x, va.y, va.z - half))
     let bb = out.vertices.length()
-    out.vertices.push(@webgl.Vec3::new(vb.x, vb.y, vb.z - half))
+    out.vertices.push(@webgl.Vec3(vb.x, vb.y, vb.z - half))
     out.faces.push((fa, ba, bb))
     out.faces.push((fa, bb, fb))
     out.edges.push((fa, fb))
@@ -497,7 +497,7 @@ pub fn Font::text_to_model(
   }
   let front = out.vertices.length()
   for v in verts {
-    out.vertices.push(@webgl.Vec3::new(v.x, v.y, v.z + half))
+    out.vertices.push(@webgl.Vec3(v.x, v.y, v.z + half))
   }
   for f in faces {
     let m = (f.0 + front, f.1 + front, f.2 + front)
@@ -508,7 +508,7 @@ pub fn Font::text_to_model(
   }
   let back = out.vertices.length()
   for v in verts {
-    out.vertices.push(@webgl.Vec3::new(v.x, v.y, v.z - half))
+    out.vertices.push(@webgl.Vec3(v.x, v.y, v.z - half))
   }
   for f in faces {
     let m = (f.2 + back, f.1 + back, f.0 + back)

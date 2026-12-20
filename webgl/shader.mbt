@@ -115,12 +115,12 @@ pub fn filter_vertex_source(frag : String) -> String {
 /// A filter shader from a fragment shader that reads `tex0` at `vTexCoord`
 /// (`createFilterShader`). It also receives `texelSize` and `canvasSize`.
 pub fn Shader::filter(frag : String) -> Shader {
-  Shader::new(filter_vertex_source(frag), frag)
+  Shader(filter_vertex_source(frag), frag)
 }
 
 ///|
 /// A shader from GLSL sources (no hooks).
-pub fn Shader::new(vert : String, frag : String) -> Shader {
+pub fn Shader::Shader(vert : String, frag : String) -> Shader {
   {
     vert,
     frag,
@@ -139,7 +139,7 @@ pub fn Shader::new(vert : String, frag : String) -> Shader {
 ///|
 /// A shader from complete sources (hooks already filled in).
 fn Shader::raw(vert : String, frag : String) -> Shader {
-  { ..Shader::new(vert, frag), raw: true, }
+  { ..Shader(vert, frag), raw: true, }
 }
 
 ///|
@@ -149,7 +149,7 @@ fn Shader::with_hooks(
   vertex : Array[(String, String)],
   fragment : Array[(String, String)],
 ) -> Shader {
-  { ..Shader::new(vert, frag), vertex_hooks: vertex, fragment_hooks: fragment, }
+  { ..Shader(vert, frag), vertex_hooks: vertex, fragment_hooks: fragment, }
 }
 
 ///|
@@ -418,6 +418,6 @@ fn default_shader(webgl2 : Bool, kind : String) -> Shader {
           ("void afterFragment", "() {}"),
         ],
       )
-    _ => Shader::new(v + c + glsl_normal_vert, f + c + glsl_basic_frag)
+    _ => Shader(v + c + glsl_normal_vert, f + c + glsl_basic_frag)
   }
 }

@@ -190,7 +190,7 @@ pub struct CanvasSurface {
   canvas : @dom.Canvas
   ctx : @dom.Context2D
 }
-pub fn CanvasSurface::new(@dom.Canvas) -> Self
+pub fn CanvasSurface::CanvasSurface(@dom.Canvas) -> Self
 pub fn CanvasSurface::new_p3(@dom.Canvas) -> Self
 pub impl Surface for CanvasSurface
 
@@ -211,7 +211,7 @@ pub struct DisplayList {
   ops : Array[DrawOp]
   // private fields
 }
-pub fn DisplayList::new(Double, &Surface, forward? : &Surface) -> Self
+pub fn DisplayList::DisplayList(Double, &Surface, forward? : &Surface) -> Self
 pub impl Surface for DisplayList
 
 pub(all) enum DrawOp {
@@ -777,7 +777,7 @@ pub struct Recorder {
   log : Array[String]
   // private fields
 }
-pub fn Recorder::new() -> Self
+pub fn Recorder::Recorder() -> Self
 pub fn Recorder::take(Self) -> Array[String]
 pub impl Surface for Recorder
 

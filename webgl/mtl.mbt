@@ -29,7 +29,7 @@ pub struct Material {
 }
 
 ///|
-fn Material::new() -> Material {
+fn Material::Material() -> Material {
   {
     diffuse: None,
     ambient: None,
@@ -68,7 +68,7 @@ pub fn parse_mtl(text : String) -> Map[String, Material] {
     let num = (i : Int32) => js_parse_float(tok(i))
     let rgb = () => (num(1), num(2), num(3))
     if tok(0) == "newmtl" {
-      let m = Material::new()
+      let m = Material()
       materials[tok(1)] = m
       current = Some(m)
       continue
@@ -243,7 +243,7 @@ fn build_material_parts(
   let has_normals = model.vertex_normals.length() > 0
   let has_tangents = model.vertex_tangents.length() > 0
   for name in names {
-    let part = Geometry::new()
+    let part = Geometry()
     part.gid = "\{model.gid}|part\{model.parts.length()}"
     part.part_state = state_of(name)
     let local_index : Map[Int32, Int32] = Map([])

@@ -33,8 +33,8 @@ pub(all) enum ColorFormat {
 }
 
 type Encoder
+pub fn Encoder::Encoder() -> Self
 pub fn Encoder::finish(Self) -> Bytes
-pub fn Encoder::new() -> Self
 pub fn Encoder::write_frame(Self, FixedArray[Byte], Int32, Int32, palette? : Array[Array[Int32]], delay? : Double, transparent? : Bool, transparent_index? : Int32, repeat? : Int32, color_depth? : Int32, dispose? : Int32) -> Unit
 
 #derive(@debug.Debug)
@@ -59,8 +59,8 @@ pub struct Reader {
   frames : Array[FrameInfo]
   loop_count : Int32?
 }
+pub fn Reader::Reader(Bytes) -> Self raise GifError
 pub fn Reader::blit_frame_rgba(Self, Int32, FixedArray[Byte]) -> Unit
-pub fn Reader::new(Bytes) -> Self raise GifError
 
 // Type aliases
 

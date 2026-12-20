@@ -183,11 +183,11 @@ priv struct WebSim {
 }
 
 ///|
-fn WebSim::new() -> WebSim {
+fn WebSim::WebSim() -> WebSim {
   {
     nodes: [{ pos: @p5.Vector(0, 0), vel: @p5.Vector(0, 0), parent: -1, }],
     frame: 0,
-    rng: @p5.Random::new(1989),
+    rng: @p5.Random(1989),
   }
 }
 
@@ -246,13 +246,13 @@ fn WebSim::step(self : WebSim) -> Unit {
 using @p5 {type Vector}
 
 ///|
-let web_sim : Ref[WebSim] = Ref(WebSim::new())
+let web_sim : Ref[WebSim] = Ref(WebSim())
 
 ///|
 fn web(p : @p5.P5, s : Double, _d : Double) -> Unit {
   let frame = (s * FPS).round().to_int()
   if frame < web_sim.val.frame {
-    web_sim.val = WebSim::new()
+    web_sim.val = WebSim()
   }
   while web_sim.val.frame < frame {
     web_sim.val.step()
@@ -305,8 +305,8 @@ priv struct FlowSim {
 }
 
 ///|
-fn FlowSim::new() -> FlowSim {
-  let rng = @p5.Random::new(2001)
+fn FlowSim::FlowSim() -> FlowSim {
+  let rng = @p5.Random(2001)
   let movers = [
     for _ in 0..<700 => {
       {
@@ -341,13 +341,13 @@ fn FlowSim::step(self : FlowSim) -> Unit {
 }
 
 ///|
-let flow_sim : Ref[FlowSim] = Ref(FlowSim::new())
+let flow_sim : Ref[FlowSim] = Ref(FlowSim())
 
 ///|
 fn sketchbook(p : @p5.P5, s : Double, _d : Double) -> Unit {
   let frame = (s * FPS).round().to_int()
   if frame < flow_sim.val.frame {
-    flow_sim.val = FlowSim::new()
+    flow_sim.val = FlowSim()
   }
   while flow_sim.val.frame < frame {
     flow_sim.val.step()

@@ -26,7 +26,7 @@ fn identity_array(dim : Int32) -> FixedArray[Float] {
 
 ///|
 /// The identity matrix of side `dim`.
-pub fn Matrix::new(dim : Int32) -> Matrix {
+pub fn Matrix::Matrix(dim : Int32) -> Matrix {
   { dim, m: identity_array(dim), }
 }
 

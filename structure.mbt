@@ -51,7 +51,7 @@ pub fn run(
       Some(s) => s
       None => (@dom.math_random() * 4294967296.0).floor()
     }
-    let p = P5::make(CanvasSurface::new(canvas), 100, 100, density, seed)
+    let p = P5::make(CanvasSurface(canvas), 100, 100, density, seed)
     p.canvas = Some(canvas)
     p.is_main = true
     p.container = container

@@ -319,7 +319,7 @@ pub fn MediaElement::load_pixels(self : MediaElement) -> Unit {
   self.ensure_canvas()
   let w = @dom.canvas_width(self.canvas)
   let h = @dom.canvas_height(self.canvas)
-  let surface : &Surface = CanvasSurface::new(self.canvas)
+  let surface : &Surface = CanvasSurface(self.canvas)
   self.pixels = surface.read_pixels(0, 0, w, h)
 }
 
@@ -334,7 +334,7 @@ pub fn MediaElement::get(self : MediaElement, x : Double, y : Double) -> Color {
   if !self.loaded || xi < 0 || yi < 0 || xi >= w || yi >= h {
     return Color::rgb(0, 0, 0, alpha=0)
   }
-  let surface : &Surface = CanvasSurface::new(self.canvas)
+  let surface : &Surface = CanvasSurface(self.canvas)
   color_from_bytes(surface.read_pixels(xi, yi, 1, 1), 0)
 }
 

@@ -22,7 +22,7 @@ struct Encoder {
 
 ///|
 /// Creates an encoder.
-pub fn Encoder::new() -> Encoder {
+pub fn Encoder::Encoder() -> Encoder {
   { out: [], has_init: false, }
 }
 
