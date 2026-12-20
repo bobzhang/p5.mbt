@@ -159,7 +159,7 @@ HTML canvas; `Recorder` logs every drawing call, so sketches can run
 headless:
 
 ```moonbit
-let rec = @p5.Recorder::new()
+let rec = @p5.Recorder()
 let p = @p5.P5::headless(rec, 100, 100)
 p.fill("red")
 p.rect(10, 10, 20, 20)
