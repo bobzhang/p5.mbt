@@ -66,7 +66,7 @@ test "encoder output is byte-identical to gifenc, and decodes like omggif" {
   let img = test_image()
   let pal = @gif.quantize(img, 16, format=Rgba4444, one_bit_alpha=127)
   let index = @gif.apply_palette(img, pal, format=Rgba4444)
-  let enc = @gif.Encoder::new()
+  let enc = @gif.Encoder()
   enc.write_frame(index, 32, 24, palette=pal, delay=50, dispose=1)
   let index2 = index.map(v => ((v.to_int() + 1) % pal.length()).to_byte())
   enc.write_frame(
@@ -81,7 +81,7 @@ test "encoder output is byte-identical to gifenc, and decodes like omggif" {
   let bytes = enc.finish()
   inspect(bytes.length(), content="767")
   inspect(hash(bytes.iter()), content="3469709366")
-  let reader = @gif.Reader::new(bytes)
+  let reader = @gif.Reader(bytes)
   let px = FixedArray::make(32 * 24 * 4, (0 : Byte))
   reader.blit_frame_rgba(1, px)
   inspect(reader.frames.length(), content="2")
@@ -103,7 +103,7 @@ test "encoder output is byte-identical to gifenc, and decodes like omggif" {
 
 ///|
 test "invalid gifs raise" {
-  try @gif.Reader::new(b"not a gif") catch {
+  try @gif.Reader(b"not a gif") catch {
     @gif.GifError(msg) => inspect(msg, content="Invalid GIF 87a/89a header.")
   } noraise {
     _ => fail("expected an error")

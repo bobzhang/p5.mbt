@@ -21,9 +21,9 @@ pub impl Show for FontError
 
 // Types and methods
 type BezierPath
+pub fn BezierPath::BezierPath(Array[BezierSegment]) -> Self
 pub fn BezierPath::angle_at_length(Self, Double) -> Double
 pub fn BezierPath::from_commands(ArrayView[PathCmd], ArrayView[Double]) -> Self
-pub fn BezierPath::new(Array[BezierSegment]) -> Self
 pub fn BezierPath::point_at_length(Self, Double) -> Pt
 pub fn BezierPath::tangent_at_length(Self, Double) -> Pt
 pub fn BezierPath::total_length(Self) -> Double
@@ -35,7 +35,7 @@ pub struct BezierSegment {
   d : Pt
   // private fields
 }
-pub fn BezierSegment::new(Pt, Pt, Pt, Pt) -> Self
+pub fn BezierSegment::BezierSegment(Pt, Pt, Pt, Pt) -> Self
 pub fn BezierSegment::point_at(Self, Double) -> Pt
 pub fn BezierSegment::tangent_at(Self, Double) -> Pt
 pub fn BezierSegment::total_length(Self) -> Double

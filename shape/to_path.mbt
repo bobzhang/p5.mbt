@@ -14,7 +14,7 @@ priv struct Converter {
 ///
 /// ```mbt check
 /// test {
-///   let s = @shape.Shape::new()
+///   let s = @shape.Shape()
 ///   s.begin_shape()
 ///   s.vertex(0, 0)
 ///   s.vertex(10, 0)

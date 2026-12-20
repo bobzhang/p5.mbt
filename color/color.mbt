@@ -42,7 +42,7 @@ pub fn Color::rgb(
   b : Double,
   alpha~ : Double = 255,
 ) -> Color {
-  Color::new([r, g, b, alpha], RGB, default_maxes(RGB))
+  Color([r, g, b, alpha], RGB, default_maxes(RGB))
 }
 
 ///|
@@ -54,7 +54,7 @@ pub fn Color::rgb(
 ///
 /// # Panics
 /// Panics if `values` is empty or holds more than 4 numbers.
-pub fn Color::new(
+pub fn Color::Color(
   values : ArrayView[Double],
   mode : ColorMode,
   maxes : ColorMaxes,

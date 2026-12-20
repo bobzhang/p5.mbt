@@ -22,7 +22,7 @@ test "color names" {
 
 ///|
 test "outputs" {
-  let ing = @a11y.Ingredients::new()
+  let ing = @a11y.Ingredients()
   ing.background([220, 220, 220, 255])
   ing.fill_color([255, 0, 0, 255])
   ing.add("circle", {

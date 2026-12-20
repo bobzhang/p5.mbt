@@ -36,14 +36,14 @@ pub fn Noise::from_random(rng : Random) -> Noise {
 
 ///|
 /// Creates a noise generator seeded like `noiseSeed(seed)`.
-pub fn Noise::new(seed : Double) -> Noise {
-  Noise::from_random(Random::new(seed))
+pub fn Noise::Noise(seed : Double) -> Noise {
+  Noise::from_random(Random(seed))
 }
 
 ///|
 /// Re-seeds the lattice, like p5's `noiseSeed(seed)`.
 pub fn Noise::set_seed(self : Noise, seed : Double) -> Unit {
-  let rng = Random::new(seed)
+  let rng = Random(seed)
   for i in 0..<=PERLIN_SIZE {
     self.perlin[i] = rng.next()
   }
@@ -86,7 +86,7 @@ fn scaled_cosine(i : Double) -> Double {
 ///
 /// ```mbt check
 /// test {
-///   let n = @math.Noise::new(42)
+///   let n = @math.Noise(42)
 ///   let v = n.noise(0.5, y=0.25)
 ///   assert_true(v >= 0 && v < 1)
 /// }

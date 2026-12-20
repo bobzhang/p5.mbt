@@ -27,7 +27,7 @@ priv struct Bin {
 }
 
 ///|
-fn Bin::new() -> Bin {
+fn Bin::Bin() -> Bin {
   {
     ac: 0,
     rc: 0,
@@ -156,7 +156,7 @@ pub fn quantize(
     let bin = match sparse[index] {
       Some(bin) => bin
       None => {
-        let bin = Bin::new()
+        let bin = Bin()
         sparse[index] = Some(bin)
         bin
       }

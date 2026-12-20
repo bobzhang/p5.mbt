@@ -147,7 +147,7 @@ test "xml" {
     ),
   )
   inspect(leopard.get_parent().get_name(), content="mammals")
-  let bird = @io.Xml::new(name="animal")
+  let bird = @io.Xml(name="animal")
   bird.set_attribute("name", "Owl \"Hoot\"")
   bird.set_content("bird")
   x.add_child(bird)

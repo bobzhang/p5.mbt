@@ -71,7 +71,7 @@ fn P5::init_gl_context(
     version=a.version,
   )
   self.gl = Some(
-    @webgl.Renderer3D::new(
+    @webgl.Renderer3D(
       gl,
       @dom.canvas_as_image(c),
       a.antialias,
@@ -930,7 +930,7 @@ pub fn P5::create_shader(
   frag : String,
 ) -> @webgl.Shader {
   ignore(self)
-  @webgl.Shader::new(vert, frag)
+  @webgl.Shader(vert, frag)
 }
 
 ///|
@@ -1102,7 +1102,7 @@ pub fn P5::load_model(
   flip_v~ : Bool = false,
   on_load? : (@webgl.Geometry) -> Unit,
 ) -> @webgl.Geometry {
-  let model = @webgl.Geometry::new()
+  let model = @webgl.Geometry()
   model.set_gid("\{path}|\{normalize}")
   let lower = path.to_lower()
   let finish = (parsed : @webgl.Geometry) => {

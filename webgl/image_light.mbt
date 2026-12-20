@@ -310,13 +310,13 @@ pub fn Renderer3D::panorama(
   let sh = match self.shaders.get("panorama") {
     Some(s) => s
     None => {
-      let s = Shader::new(filter_vertex_source(panorama_frag), panorama_frag)
+      let s = Shader(filter_vertex_source(panorama_frag), panorama_frag)
       self.shaders["panorama"] = s
       s
     }
   }
-  let m3 = @math.Matrix::new(3).inverse_transpose4x4(self.state.view)
-  let inv = @math.Matrix::new(3).invert_from(m3).unwrap_or(m3)
+  let m3 = @math.Matrix(3).inverse_transpose4x4(self.state.view)
+  let inv = @math.Matrix(3).invert_from(m3).unwrap_or(m3)
   let m = (i : Int32) => inv.get(i)
   let cam = self.state.camera
   sh.set_uniform("uFovY", Floats([cam.camera_fov]))

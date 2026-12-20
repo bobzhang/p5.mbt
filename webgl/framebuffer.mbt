@@ -60,7 +60,7 @@ pub fn FramebufferOptions::default() -> FramebufferOptions {
 
 ///|
 fn fb_camera(w : Double, h : Double) -> Camera {
-  let c = Camera::new(w, h)
+  let c = Camera(w, h)
   let c = { ..c, y_scale: -1.0, }
   c.perspective()
   c.camera()

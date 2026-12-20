@@ -39,7 +39,7 @@ fn Image::with_size(w : Double, h : Double) -> Image {
     height: h,
     pixels: [],
     canvas,
-    surface: CanvasSurface::new(canvas),
+    surface: CanvasSurface(canvas),
     gif: None,
   }
 }
@@ -598,7 +598,7 @@ pub fn P5::update_pixels(self : P5) -> Unit {
           "",
           false,
         )
-        Surface::write_pixels(CanvasSurface::new(c), self.pixels, 0, 0, w, h)
+        Surface::write_pixels(CanvasSurface(c), self.pixels, 0, 0, w, h)
         r.push()
         r.reset_matrix()
         r.clear(0, 0, 0, 0)
@@ -728,7 +728,7 @@ pub fn P5::filter(self : P5, f : Filter, use_webgl~ : Bool = true) -> Unit {
 pub fn P5::create_graphics(self : P5, w : Double, h : Double) -> P5 {
   let canvas = @dom.create_canvas(w, h, self.density, "", false)
   let g = P5::make(
-    CanvasSurface::new(canvas),
+    CanvasSurface(canvas),
     w,
     h,
     self.density,
@@ -762,7 +762,7 @@ fn P5::filter_webgl_2d(
   let fr = match self.filter2d {
     Some(f) => f
     None => {
-      let f = @webgl.Filter2D::new(self.width, self.height)
+      let f = @webgl.Filter2D(self.width, self.height)
       self.filter2d = Some(f)
       f
     }

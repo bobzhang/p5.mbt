@@ -1,6 +1,6 @@
 ///|
 test "user vertex properties follow their vertices" {
-  let g = Geometry::new()
+  let g = Geometry()
   let pts : Array[@shape.Pt] = []
   for i in 0..<4 {
     let extra = FixedArray::make(extra_size + 1, 0.0)
@@ -28,10 +28,10 @@ test "user vertex properties follow their vertices" {
 
 ///|
 test "geometry tools" {
-  let g = Geometry::new()
-  g.vertices.push(Vec3::new(0, 0, 0))
-  g.vertices.push(Vec3::new(10, 0, 0))
-  g.vertices.push(Vec3::new(0, 20, -5))
+  let g = Geometry()
+  g.vertices.push(Vec3(0, 0, 0))
+  g.vertices.push(Vec3(10, 0, 0))
+  g.vertices.push(Vec3(0, 20, -5))
   g.faces.push((0, 1, 2))
   g.uvs.append([0, 0, 1, 0, 0, 1])
   ignore(g.compute_normals())

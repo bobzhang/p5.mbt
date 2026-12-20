@@ -32,7 +32,7 @@ priv struct Huffman {
 }
 
 ///|
-fn Huffman::new(lengths : ArrayView[Int32]) -> Huffman {
+fn Huffman::Huffman(lengths : ArrayView[Int32]) -> Huffman {
   let counts = FixedArray::make(16, 0)
   for l in lengths {
     counts[l] += 1
@@ -163,7 +163,7 @@ pub fn inflate(data : Bytes, zlib~ : Bool = true) -> Bytes raise FontError {
         for i in 256..<280 {
           lengths[i] = 7
         }
-        r.codes(out, Huffman::new(lengths), Huffman::new(Array::make(30, 5)))
+        r.codes(out, Huffman(lengths), Huffman(Array::make(30, 5)))
       }
       2 => {
         let hlit = r.need(5) + 257
@@ -176,7 +176,7 @@ pub fn inflate(data : Bytes, zlib~ : Bool = true) -> Bytes raise FontError {
         for i in 0..<hclen {
           cl[order[i]] = r.need(3)
         }
-        let clh = Huffman::new(cl)
+        let clh = Huffman(cl)
         let lengths : Array[Int32] = []
         while lengths.length() < hlit + hdist {
           let sym = r.decode(clh)
@@ -200,8 +200,8 @@ pub fn inflate(data : Bytes, zlib~ : Bool = true) -> Bytes raise FontError {
         }
         r.codes(
           out,
-          Huffman::new(lengths[:hlit]),
-          Huffman::new(lengths[hlit:hlit + hdist]),
+          Huffman(lengths[:hlit]),
+          Huffman(lengths[hlit:hlit + hdist]),
         )
       }
       _ => raise FontError("deflate: bad block type")

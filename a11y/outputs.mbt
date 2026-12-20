@@ -35,7 +35,7 @@ pub struct Ingredients {
 }
 
 ///|
-pub fn Ingredients::new() -> Ingredients {
+pub fn Ingredients::Ingredients() -> Ingredients {
   {
     shapes: Map([]),
     background: "white",

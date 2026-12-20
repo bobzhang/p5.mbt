@@ -39,7 +39,7 @@ pub suberror GifError {
 
 ///|
 /// Parses the structure of a GIF (frames are decoded on demand).
-pub fn Reader::new(buf : Bytes) -> Reader raise GifError {
+pub fn Reader::Reader(buf : Bytes) -> Reader raise GifError {
   let at = (i : Int32) => if i < buf.length() { buf[i].to_int() } else { -1 }
   let mut p = 0
   if at(0) != 0x47 ||

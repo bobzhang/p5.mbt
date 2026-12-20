@@ -246,10 +246,10 @@ fn P5::make(
     orbit: (0, 0, 0, 0, 0, false, false),
     prev_touches: [],
     density,
-    state: State::new(),
+    state: State(),
     stack: [],
-    shape: Shape::new(),
-    rng: Random::new(seed),
+    shape: Shape(),
+    rng: Random(seed),
     noise_gen: None,
     callbacks: {
       setup: nop,
@@ -295,12 +295,12 @@ fn P5::make(
     font_counter: 0,
     recording: None,
     degrees: Ref(false),
-    motion: Motion::new(),
+    motion: Motion(),
     elements: [],
     radio_counter: 0,
     pending_svg: None,
     container: "",
-    extras: Extras::new(),
+    extras: Extras(),
   }
 }
 
@@ -312,7 +312,7 @@ fn P5::make(
 ///
 /// ```mbt check
 /// test {
-///   let rec = @p5.Recorder::new()
+///   let rec = @p5.Recorder()
 ///   let p = @p5.P5::headless(rec, 50, 50)
 ///   ignore(rec.take()) // drop the initial state setup
 ///   p.no_stroke()
@@ -341,7 +341,7 @@ pub fn P5::headless(
 
 ///|
 fn P5::apply_defaults(self : P5) -> Unit {
-  self.state = State::new()
+  self.state = State()
   self.stack.clear()
   self.surface.set_blend_mode(Blend)
   self.surface.set_smoothing(true)

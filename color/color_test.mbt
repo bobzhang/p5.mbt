@@ -7,48 +7,39 @@ fn rgb255(c : @color.Color) -> String {
 ///|
 test "color() arguments in RGB mode" {
   let m = @color.default_maxes(RGB)
-  inspect(@color.Color::new([127], RGB, m).to_css(), content="#7f7f7f")
-  inspect(@color.Color::new([0, 128], RGB, m).to_css(), content="#00000080")
-  inspect(@color.Color::new([300, -5, 64], RGB, m).to_css(), content="#ff0040")
-  inspect(
-    @color.Color::new([10, 20, 30, 40], RGB, m).to_css(),
-    content="#0a141e28",
-  )
+  inspect(@color.Color([127], RGB, m).to_css(), content="#7f7f7f")
+  inspect(@color.Color([0, 128], RGB, m).to_css(), content="#00000080")
+  inspect(@color.Color([300, -5, 64], RGB, m).to_css(), content="#ff0040")
+  inspect(@color.Color([10, 20, 30, 40], RGB, m).to_css(), content="#0a141e28")
 }
 
 ///|
 test "color() arguments in HSB / HSL / HWB modes" {
   let hsb = @color.default_maxes(HSB)
   inspect(
-    rgb255(@color.Color::new([0, 100, 100], HSB, hsb)),
+    rgb255(@color.Color([0, 100, 100], HSB, hsb)),
     content="255, 0, 0, 255",
   )
   inspect(
-    rgb255(@color.Color::new([240, 100, 50], HSB, hsb)),
+    rgb255(@color.Color([240, 100, 50], HSB, hsb)),
     content="0, 0, 128, 255",
   )
-  inspect(
-    rgb255(@color.Color::new([50], HSB, hsb)),
-    content="128, 128, 128, 255",
-  )
+  inspect(rgb255(@color.Color([50], HSB, hsb)), content="128, 128, 128, 255")
   let hsl = @color.default_maxes(HSL)
   inspect(
-    rgb255(@color.Color::new([120, 100, 50], HSL, hsl)),
+    rgb255(@color.Color([120, 100, 50], HSL, hsl)),
     content="0, 255, 0, 255",
   )
   inspect(
-    rgb255(@color.Color::new([60, 100, 25, 0.5], HSL, hsl)),
+    rgb255(@color.Color([60, 100, 25, 0.5], HSL, hsl)),
     content="128, 128, 0, 128",
   )
   let hwb = @color.default_maxes(HWB)
-  inspect(
-    rgb255(@color.Color::new([0, 0, 0], HWB, hwb)),
-    content="255, 0, 0, 255",
-  )
+  inspect(rgb255(@color.Color([0, 0, 0], HWB, hwb)), content="255, 0, 0, 255")
   // custom maxes like colorMode(HSB, 1)
   let unit = @color.maxes(1, 1, 1, 1)
   inspect(
-    rgb255(@color.Color::new([0.5, 1, 1], HSB, unit)),
+    rgb255(@color.Color([0.5, 1, 1], HSB, unit)),
     content="0, 255, 255, 255",
   )
 }
@@ -105,8 +96,8 @@ test "lerp" {
   )
   let hsb = @color.default_maxes(HSB)
   // In HSB the hue takes the short way round: 350 -> 10 passes through 0.
-  let a = @color.Color::new([350, 100, 100], HSB, hsb)
-  let b = @color.Color::new([10, 100, 100], HSB, hsb)
+  let a = @color.Color([350, 100, 100], HSB, hsb)
+  let b = @color.Color([10, 100, 100], HSB, hsb)
   inspect(a.lerp(b, 0.5).hue(), content="0")
   let p = @color.palette_lerp(
     [(@color.Color::rgb(255, 0, 0), 0), (@color.Color::rgb(0, 0, 255), 1)],
@@ -174,7 +165,7 @@ test "APCA contrast and thresholds" {
 
 ///|
 test "display p3" {
-  let red = @color.Color::new([255, 0, 0], RGBP3, @color.default_maxes(RGBP3))
+  let red = @color.Color([255, 0, 0], RGBP3, @color.default_maxes(RGBP3))
   inspect(
     red.to_css(),
     content=(

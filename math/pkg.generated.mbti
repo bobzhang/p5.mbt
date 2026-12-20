@@ -64,6 +64,7 @@ pub struct Matrix {
   dim : Int32
   // private fields
 }
+pub fn Matrix::Matrix(Int32) -> Self
 pub fn Matrix::apply(Self, ArrayView[Double]) -> Self
 pub fn Matrix::copy(Self) -> Self
 pub fn Matrix::floats(Self) -> FixedArray[Float]
@@ -73,7 +74,6 @@ pub fn Matrix::inverse_transpose4x4(Self, Self) -> Self
 pub fn Matrix::invert_from(Self, Self) -> Self?
 pub fn Matrix::mult(Self, Self) -> Self
 pub fn Matrix::multiply_vec4(Self, Double, Double, Double, Double) -> (Double, Double, Double, Double)
-pub fn Matrix::new(Int32) -> Self
 pub fn Matrix::reset(Self) -> Unit
 pub fn Matrix::rotate(Self, Double, Double, Double, Double) -> Self
 pub fn Matrix::scale(Self, Double, Double, Double) -> Self
@@ -103,19 +103,19 @@ pub fn Matrix2D::shear_y(Self, Double) -> Self
 pub fn Matrix2D::translate(Self, Double, Double) -> Self
 
 type Noise
+pub fn Noise::Noise(Double) -> Self
 pub fn Noise::amp_falloff(Self) -> Double
 pub fn Noise::detail(Self, Int32, falloff? : Double) -> Unit
 pub fn Noise::from_random(Random) -> Self
-pub fn Noise::new(Double) -> Self
 pub fn Noise::noise(Self, Double, y? : Double, z? : Double) -> Double
 pub fn Noise::octaves(Self) -> Int32
 pub fn Noise::set_seed(Self, Double) -> Unit
 
 type Random
+pub fn Random::Random(Double) -> Self
 pub fn Random::below(Self, Double) -> Double
 pub fn[T] Random::choice(Self, ArrayView[T]) -> T
 pub fn Random::gaussian(Self, mean? : Double, sd? : Double) -> Double
-pub fn Random::new(Double) -> Self
 pub fn Random::next(Self) -> Double
 pub fn Random::range(Self, Double, Double) -> Double
 pub fn Random::set_seed(Self, Double) -> Unit

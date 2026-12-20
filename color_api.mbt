@@ -20,7 +20,7 @@ pub(open) trait ColorArg {
 ///|
 fn P5::make_color(self : P5, values : ArrayView[Double]) -> Color {
   let mode = self.state.color_mode
-  Color::new(values, mode, self.state.color_maxes[mode])
+  Color(values, mode, self.state.color_maxes[mode])
 }
 
 ///|

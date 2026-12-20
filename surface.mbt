@@ -87,7 +87,7 @@ pub struct CanvasSurface {
 
 ///|
 /// Wraps a canvas element.
-pub fn CanvasSurface::new(canvas : @dom.Canvas) -> CanvasSurface {
+pub fn CanvasSurface::CanvasSurface(canvas : @dom.Canvas) -> CanvasSurface {
   { canvas, ctx: @dom.get_context(canvas), }
 }
 

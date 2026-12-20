@@ -3,7 +3,7 @@
 
 ///|
 test "random matches p5.js randomSeed(99)" {
-  let r = @math.Random::new(99)
+  let r = @math.Random(99)
   inspect(r.next(), content="0.27443566313013434")
   inspect(r.next(), content="0.2582396597135812")
   inspect(r.range(10, 20), content="16.056527215987444")
@@ -12,7 +12,7 @@ test "random matches p5.js randomSeed(99)" {
 
 ///|
 test "randomGaussian matches p5.js randomSeed(42)" {
-  let r = @math.Random::new(42)
+  let r = @math.Random(42)
   inspect(r.gaussian(), content="-0.20503260439968146")
   inspect(r.gaussian(), content="-0.34098990218589886")
   inspect(r.gaussian(mean=50, sd=10), content="53.98583829711966")
@@ -20,7 +20,7 @@ test "randomGaussian matches p5.js randomSeed(42)" {
 
 ///|
 test "noise matches p5.js noiseSeed(42)" {
-  let n = @math.Noise::new(42)
+  let n = @math.Noise(42)
   inspect(n.noise(0.5), content="0.2027877284999704")
   inspect(n.noise(0.5, y=0.25), content="0.39451964056898436")
   inspect(n.noise(1.7, y=2.3, z=3.1), content="0.47469508278664296")

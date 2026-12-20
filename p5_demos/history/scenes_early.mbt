@@ -1,5 +1,5 @@
 ///|
-let noise_gen : @p5.Noise = @p5.Noise::new(1843)
+let noise_gen : @p5.Noise = @p5.Noise(1843)
 
 ///|
 fn n3(x : Double, y : Double, z : Double) -> Double {

@@ -1,6 +1,6 @@
 ///|
 fn sketch() -> (@p5.P5, @p5.Recorder) {
-  let rec = @p5.Recorder::new()
+  let rec = @p5.Recorder()
   let p = @p5.P5::headless(rec, 100, 100)
   ignore(rec.take())
   (p, rec)
@@ -113,7 +113,7 @@ test "rounded rect, lines, points and custom shapes" {
 
 ///|
 test "background ignores transforms; pixel density scales" {
-  let rec = @p5.Recorder::new()
+  let rec = @p5.Recorder()
   let p = @p5.P5::headless(rec, 100, 50, pixel_density=2)
   ignore(rec.take())
   p.translate(10, 10)

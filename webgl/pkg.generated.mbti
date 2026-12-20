@@ -95,13 +95,13 @@ pub struct Camera {
   mut default_camera_near : Double
   mut default_camera_far : Double
 }
+pub fn Camera::Camera(Double, Double) -> Self
 pub fn Camera::axes(Self) -> ((Double, Double, Double), (Double, Double, Double), (Double, Double, Double))
 pub fn Camera::camera(Self, eye? : (Double, Double, Double), center? : (Double, Double, Double), up? : (Double, Double, Double)) -> Unit
 pub fn Camera::copy(Self) -> Self
 pub fn Camera::frustum(Self, left? : Double, right? : Double, bottom? : Double, top? : Double, near? : Double, far? : Double) -> Unit
 pub fn Camera::look_at(Self, Double, Double, Double) -> Unit
 pub fn Camera::move_by(Self, Double, Double, Double) -> Unit
-pub fn Camera::new(Double, Double) -> Self
 pub fn Camera::orbit(Self, Double, Double, Double) -> Unit
 pub fn Camera::ortho(Self, left? : Double, right? : Double, bottom? : Double, top? : Double, near? : Double, far? : Double) -> Unit
 pub fn Camera::pan(Self, Double) -> Unit
@@ -119,7 +119,7 @@ pub(all) enum DrawMode {
 }
 
 type Filter2D
-pub fn Filter2D::new(Double, Double) -> Self
+pub fn Filter2D::Filter2D(Double, Double) -> Self
 pub fn Filter2D::pass(Self, String, Double?, (Double, Double), @dom.ImageElement, Double, Double, Double, user? : Shader) -> @dom.ImageElement?
 
 pub struct Framebuffer {
@@ -226,6 +226,7 @@ pub struct Geometry {
   mut part_state : PartState?
   // private fields
 }
+pub fn Geometry::Geometry(detail_x? : Int32, detail_y? : Int32) -> Self
 pub fn Geometry::assign(Self, Self) -> Unit
 pub fn Geometry::average_normals(Self) -> Self
 pub fn Geometry::average_pole_normals(Self) -> Self
@@ -243,7 +244,6 @@ pub fn Geometry::has_stroke_transparency(Self) -> Bool
 pub fn Geometry::make_edges_from_faces(Self) -> Self
 pub fn Geometry::make_triangle_edges(Self) -> Self
 pub fn Geometry::mark_dirty(Self) -> Unit
-pub fn Geometry::new(detail_x? : Int32, detail_y? : Int32) -> Self
 pub fn Geometry::normalize(Self) -> Self
 pub fn Geometry::save_obj(Self, filename? : String) -> Unit
 pub fn Geometry::save_stl(Self, filename? : String, binary? : Bool) -> Unit
@@ -301,10 +301,10 @@ pub struct Quat {
   w : Double
   vec : Vec3
 }
+pub fn Quat::Quat(Double, Double, Double, Double) -> Self
 pub fn Quat::conjugate(Self) -> Self
 pub fn Quat::from_axis_angle(Double, Double, Double, Double) -> Self
 pub fn Quat::multiply(Self, Self) -> Self
-pub fn Quat::new(Double, Double, Double, Double) -> Self
 pub fn Quat::rotate_by(Self, Self) -> Vec3
 pub fn Quat::rotate_vector(Self, Vec3) -> Vec3
 
@@ -322,6 +322,7 @@ pub struct Renderer3D {
   mut instance_count : Int32
   // private fields
 }
+pub fn Renderer3D::Renderer3D(@gl.GL, @dom.ImageElement, Bool, Double, Double, Double) -> Self
 pub fn Renderer3D::ambient_light(Self, Double, Double, Double) -> Unit
 pub fn Renderer3D::ambient_material(Self, FixedArray[Double]) -> Unit
 pub fn Renderer3D::apply_matrix(Self, ArrayView[Double]) -> Unit
@@ -353,7 +354,6 @@ pub fn Renderer3D::lights(Self) -> Unit
 pub fn Renderer3D::line_perspective(Self, Bool) -> Unit
 pub fn Renderer3D::metalness(Self, Double) -> Unit
 pub fn Renderer3D::model_matrix(Self) -> @math.Matrix
-pub fn Renderer3D::new(@gl.GL, @dom.ImageElement, Bool, Double, Double, Double) -> Self
 pub fn Renderer3D::no_lights(Self) -> Unit
 pub fn Renderer3D::on_fill(Self) -> Unit
 pub fn Renderer3D::on_shader(Self) -> Unit
@@ -406,12 +406,12 @@ pub struct Shader {
   fragment_declarations : String
   // private fields
 }
+pub fn Shader::Shader(String, String) -> Self
 pub fn Shader::copy(Self) -> Self
 pub fn Shader::filter(String) -> Self
 pub fn Shader::frag_src(Self) -> String
 pub fn Shader::inspect_hooks(Self) -> String
 pub fn Shader::modify(Self, vertex? : Array[(String, String)], fragment? : Array[(String, String)], declarations? : String, vertex_declarations? : String, fragment_declarations? : String) -> Self
-pub fn Shader::new(String, String) -> Self
 pub fn Shader::set_sources(Self, String, String) -> Unit
 pub fn Shader::set_uniform(Self, String, UniformValue) -> Unit
 pub fn Shader::vert_src(Self) -> String
@@ -463,8 +463,8 @@ pub struct Vec3 {
   mut y : Double
   mut z : Double
 }
+pub fn Vec3::Vec3(Double, Double, Double) -> Self
 pub fn Vec3::copy(Self) -> Self
-pub fn Vec3::new(Double, Double, Double) -> Self
 
 pub struct VertexProperty {
   name : String

@@ -41,7 +41,7 @@ test "svg path data: every command, absolute and relative" {
 
 ///|
 test "build_shape records drawing and get_svg exports it" {
-  let rec = @p5.Recorder::new()
+  let rec = @p5.Recorder()
   let p = @p5.P5::headless(rec, 100, 50)
   let coll = p.build_shape(() => {
     p.background(255)
@@ -75,7 +75,7 @@ test "create_svg imports shapes with styles and transforms" {
       #|3
     ),
   )
-  let rec = @p5.Recorder::new()
+  let rec = @p5.Recorder()
   let p = @p5.P5::headless(rec, 100, 100)
   ignore(rec.take())
   p.shape(coll)

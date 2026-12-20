@@ -185,9 +185,9 @@ pub fn build_immediate(
           arr.append(b)
         }
       }
-      g.vertices.push(Vec3::new(p.x, p.y, p.z))
+      g.vertices.push(Vec3(p.x, p.y, p.z))
       g.vertex_normals.push(
-        Vec3::new(
+        Vec3(
           ex(p, extra_normal),
           ex(p, extra_normal + 1),
           ex(p, extra_normal + 2),
@@ -315,8 +315,8 @@ fn tessellate_into(
     for k in 5..<9 {
       g.vertex_colors.push(flat[j + k])
     }
-    g.vertex_normals.push(Vec3::new(flat[j + 9], flat[j + 10], flat[j + 11]))
-    g.vertices.push(Vec3::new(flat[j], flat[j + 1], flat[j + 2]))
+    g.vertex_normals.push(Vec3(flat[j + 9], flat[j + 10], flat[j + 11]))
+    g.vertices.push(Vec3(flat[j], flat[j + 1], flat[j + 2]))
     g.uvs.push(flat[j + 3])
     g.uvs.push(flat[j + 4])
   }

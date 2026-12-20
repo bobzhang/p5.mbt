@@ -131,7 +131,7 @@ pub struct Renderer3D {
 ///|
 fn default_state(cam : Camera) -> GLState {
   {
-    model: @math.Matrix::new(4),
+    model: @math.Matrix(4),
     view: cam.camera_matrix.copy(),
     proj: cam.proj_matrix.copy(),
     camera: cam,
@@ -182,7 +182,7 @@ fn default_state(cam : Camera) -> GLState {
 
 ///|
 /// A renderer drawing into `gl` for a `width × height` canvas.
-pub fn Renderer3D::new(
+pub fn Renderer3D::Renderer3D(
   gl : @gl.GL,
   canvas : @dom.ImageElement,
   antialias : Bool,
@@ -190,7 +190,7 @@ pub fn Renderer3D::new(
   height : Double,
   density : Double,
 ) -> Renderer3D {
-  let cam = Camera::new(width, height)
+  let cam = Camera(width, height)
   {
     gl,
     width,
@@ -204,7 +204,7 @@ pub fn Renderer3D::new(
     blending: false,
     cached_blend: "",
     main_camera: cam,
-    immediate: { ..Geometry::new(), gid: "__IMMEDIATE_MODE_GEOMETRY__", },
+    immediate: { ..Geometry(), gid: "__IMMEDIATE_MODE_GEOMETRY__", },
     drawing_image: false,
     active_fbs: [],
     builder: None,
@@ -244,7 +244,7 @@ pub fn Renderer3D::pop(self : Renderer3D) -> Unit {
 /// Per-frame reset before `draw()` (p5's `_update`).
 pub fn Renderer3D::update(self : Renderer3D) -> Unit {
   let s = self.state
-  s.model = @math.Matrix::new(4)
+  s.model = @math.Matrix(4)
   s.view = s.camera.camera_matrix.copy()
   s.ambient_light_colors = []
   s.specular_colors = [1, 1, 1]
@@ -365,7 +365,7 @@ pub fn Renderer3D::apply_matrix(
 
 ///|
 pub fn Renderer3D::reset_matrix(self : Renderer3D) -> Unit {
-  self.state.model = @math.Matrix::new(4)
+  self.state.model = @math.Matrix(4)
   self.state.view = self.state.camera.camera_matrix.copy()
 }
 
@@ -448,7 +448,7 @@ pub fn Renderer3D::line_perspective(self : Renderer3D, on : Bool) -> Unit {
 ///|
 /// A new camera with the default settings (`createCamera`).
 pub fn Renderer3D::create_camera(self : Renderer3D) -> Camera {
-  Camera::new(self.width, self.height)
+  Camera(self.width, self.height)
 }
 
 ///|
@@ -717,7 +717,7 @@ fn Renderer3D::set_global_uniforms(self : Renderer3D, p : @gl.Program) -> Unit {
       mv.copy().mult(s.proj).floats(),
     )
   }
-  let m3 = @math.Matrix::new(3)
+  let m3 = @math.Matrix(3)
   if @gl.has_uniform(p, "uNormalMatrix") {
     @gl.set_uniform_floats(
       p,
@@ -1286,7 +1286,7 @@ pub fn Renderer3D::image(
   let v0 = if sy <= src.height { sy / src.height } else { 0.0 }
   let v1 = if sy + sh <= src.height { (sy + sh) / src.height } else { 1.0 }
   self.drawing_image = true
-  let shape = @shape.Shape::new()
+  let shape = @shape.Shape()
   shape.begin_shape()
   let white : FixedArray[Double] = [1, 1, 1, 1]
   let pt = (x : Double, y : Double, u : Double, v : Double) => {

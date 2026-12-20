@@ -16,6 +16,7 @@ pub fn palette_lerp(ArrayView[(Color, Double)], Double) -> Color
 
 // Types and methods
 type Color
+pub fn Color::Color(ArrayView[Double], ColorMode, FixedArray[(Double, Double)], clamp? : Bool) -> Self
 pub fn Color::alpha(Self, max? : Double) -> Double
 pub fn Color::blue(Self, max? : Double) -> Double
 pub fn Color::brightness(Self, max? : Double) -> Double
@@ -30,7 +31,6 @@ pub fn Color::hue(Self, max? : Double) -> Double
 pub fn Color::lerp(Self, Self, Double, lerp_mode? : ColorMode, output_mode? : ColorMode) -> Self
 pub fn Color::lightness(Self, max? : Double) -> Double
 pub fn Color::mode(Self) -> ColorMode
-pub fn Color::new(ArrayView[Double], ColorMode, FixedArray[(Double, Double)], clamp? : Bool) -> Self
 pub fn Color::parse(StringView) -> Self?
 pub fn Color::red(Self, max? : Double) -> Double
 pub fn Color::rgb(Double, Double, Double, alpha? : Double) -> Self

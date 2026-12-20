@@ -14,7 +14,7 @@ struct TableRow {
 
 ///|
 /// Creates a row from its cells.
-pub fn TableRow::new(cells~ : Array[String] = []) -> TableRow {
+pub fn TableRow::TableRow(cells~ : Array[String] = []) -> TableRow {
   { arr: cells, columns: [], }
 }
 
@@ -170,7 +170,7 @@ struct Table {
 
 ///|
 /// Creates an empty table.
-pub fn Table::new() -> Table {
+pub fn Table::Table() -> Table {
   { columns: [], rows: [], }
 }
 
@@ -182,7 +182,7 @@ pub fn Table::from_csv(
   separator~ : Char = ',',
 ) -> Table raise CsvError {
   let data = parse_csv(text, separator~)
-  let t = Table::new()
+  let t = Table()
   if header && data.length() > 0 {
     t.columns = data[0].map(c => Some(c))
     ignore(data.remove(0))
@@ -190,17 +190,14 @@ pub fn Table::from_csv(
     t.columns = Array::make(data[0].length(), None)
   }
   for line in data {
-    ignore(t.add_row(row=TableRow::new(cells=line)))
+    ignore(t.add_row(row=TableRow(cells=line)))
   }
   t
 }
 
 ///|
 /// Adds a row (an empty one by default) and returns it.
-pub fn Table::add_row(
-  self : Table,
-  row~ : TableRow = TableRow::new(),
-) -> TableRow {
+pub fn Table::add_row(self : Table, row~ : TableRow = TableRow()) -> TableRow {
   row.columns = self.columns
   self.rows.push(row)
   row

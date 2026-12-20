@@ -51,7 +51,7 @@ pub struct DisplayList {
 ///|
 /// A display list recording a sketch with the given pixel density,
 /// measuring text with `measure` and optionally forwarding every call.
-pub fn DisplayList::new(
+pub fn DisplayList::DisplayList(
   density : Double,
   measure : &Surface,
   forward? : &Surface,

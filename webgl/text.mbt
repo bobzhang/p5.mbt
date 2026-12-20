@@ -88,7 +88,7 @@ priv struct FontInfo {
 }
 
 ///|
-fn FontInfo::new() -> FontInfo {
+fn FontInfo::FontInfo() -> FontInfo {
   {
     strokes: { infos: [], },
     col_dims: { infos: [], },
@@ -477,7 +477,7 @@ pub fn Renderer3D::render_text(
   let info = match self.font_infos.get(font_key) {
     Some(i) => i
     None => {
-      let i = FontInfo::new()
+      let i = FontInfo()
       self.font_infos[font_key] = i
       i
     }
@@ -518,10 +518,10 @@ pub fn Renderer3D::render_text(
   self.state.tex = Some({ elt: None, fb: None, width: 0, height: 0, })
   self.apply_color_blend(style, fill[3], false)
   let g = self.cached_geometry("glyph", () => {
-    let g = Geometry::new()
+    let g = Geometry()
     for i in 0..<=1 {
       for j in 0..<=1 {
-        g.vertices.push(Vec3::new(j.to_double(), i.to_double(), 0))
+        g.vertices.push(Vec3(j.to_double(), i.to_double(), 0))
         g.uvs.push(j.to_double())
         g.uvs.push(i.to_double())
       }

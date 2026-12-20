@@ -1,6 +1,6 @@
 ///|
 test "keyboard state follows p5.js" {
-  let p = P5::headless(Recorder::new(), 10, 10)
+  let p = P5::headless(Recorder(), 10, 10)
   let events : Array[String] = []
   p.callbacks.key_pressed = p => events.push("pressed \{p.key}")
   p.callbacks.key_typed = p => events.push("typed \{p.key}")
@@ -33,7 +33,7 @@ test "keyboard state follows p5.js" {
 
 ///|
 test "mouse state, pmouse and drag" {
-  let p = P5::headless(Recorder::new(), 10, 10)
+  let p = P5::headless(Recorder(), 10, 10)
   let events : Array[String] = []
   p.callbacks.mouse_pressed = p => {
     events.push("pressed \{p.mouse_x},\{p.mouse_y}")
@@ -77,7 +77,7 @@ test "mouse state, pmouse and drag" {
 
 ///|
 test "clip without push ends with the frame" {
-  let rec = Recorder::new()
+  let rec = Recorder()
   let p = P5::headless(rec, 10, 10)
   p.set_draw(p => {
     p.begin_clip()
@@ -102,7 +102,7 @@ test "clip without push ends with the frame" {
 
 ///|
 test "device motion and orientation follow p5's _handleMotion" {
-  let p = P5::headless(Recorder::new(), 10, 10)
+  let p = P5::headless(Recorder(), 10, 10)
   let events : Array[String] = []
   p.callbacks.device_moved = Some(_ => events.push("moved"))
   p.callbacks.device_shaken = Some(_ => events.push("shaken"))

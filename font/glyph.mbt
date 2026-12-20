@@ -27,7 +27,7 @@ pub struct GlyphPath {
 }
 
 ///|
-fn GlyphPath::new() -> GlyphPath {
+fn GlyphPath::GlyphPath() -> GlyphPath {
   { cmds: [], crds: [], }
 }
 
@@ -86,7 +86,7 @@ pub fn FontData::glyph_path(self : FontData, gid : Int32) -> GlyphPath {
   if self.glyph_cache.get(gid) is Some(p) {
     return p
   }
-  let path = GlyphPath::new()
+  let path = GlyphPath()
   match self.cff {
     Some(cff) => {
       let mut pdct = cff.private_dict
@@ -251,7 +251,7 @@ fn FontData::draw_glyf(
       }
     }
     for part in parts {
-      let sub = GlyphPath::new()
+      let sub = GlyphPath()
       self.draw_glyf(part.glyph, sub, depth + 1)
       for i = 0; i + 1 < sub.crds.length(); i = i + 2 {
         let x = sub.crds[i]

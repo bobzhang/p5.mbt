@@ -20,8 +20,8 @@ pub struct BoundingBox {
 pub fn Geometry::calculate_bounding_box(self : Geometry) -> BoundingBox {
   let big = 1.7976931348623157e308
   let tiny = 5.0e-324
-  let mn = Vec3::new(big, big, big)
-  let mx = Vec3::new(tiny, tiny, tiny)
+  let mn = Vec3(big, big, big)
+  let mx = Vec3(tiny, tiny, tiny)
   for v in self.vertices {
     mn.x = mn.x.min(v.x)
     mn.y = mn.y.min(v.y)
@@ -33,8 +33,8 @@ pub fn Geometry::calculate_bounding_box(self : Geometry) -> BoundingBox {
   {
     min: mn,
     max: mx,
-    size: Vec3::new(mx.x - mn.x, mx.y - mn.y, mx.z - mn.z),
-    offset: Vec3::new((mn.x + mx.x) / 2, (mn.y + mx.y) / 2, (mn.z + mx.z) / 2),
+    size: Vec3(mx.x - mn.x, mx.y - mn.y, mx.z - mn.z),
+    offset: Vec3((mn.x + mx.x) / 2, (mn.y + mx.y) / 2, (mn.z + mx.z) / 2),
   }
 }
 
@@ -75,7 +75,7 @@ pub fn Geometry::average_normals(self : Geometry) -> Geometry {
 pub fn Geometry::average_pole_normals(self : Geometry) -> Geometry {
   let n = self.vertices.length()
   let dx = self.detail_x
-  let sum = Vec3::new(0, 0, 0)
+  let sum = Vec3(0, 0, 0)
   for i in 0..<dx {
     ignore(sum.add_(self.vertex_normals[i]))
   }
@@ -83,7 +83,7 @@ pub fn Geometry::average_pole_normals(self : Geometry) -> Geometry {
   for i in 0..<dx {
     self.vertex_normals[i] = top
   }
-  let sum = Vec3::new(0, 0, 0)
+  let sum = Vec3(0, 0, 0)
   for i = n - 1; i > n - 1 - dx; i = i - 1 {
     ignore(sum.add_(self.vertex_normals[i]))
   }
@@ -106,8 +106,8 @@ pub fn Geometry::compute_tangents(self : Geometry) -> Geometry {
   if self.uvs.is_empty() || self.vertex_normals.is_empty() {
     return self
   }
-  let tan = Array::makei(n, _ => Vec3::new(0, 0, 0))
-  let bitan = Array::makei(n, _ => Vec3::new(0, 0, 0))
+  let tan = Array::makei(n, _ => Vec3(0, 0, 0))
+  let bitan = Array::makei(n, _ => Vec3(0, 0, 0))
   let uv = (i : Int32) => {
     (self.uvs.get(i * 2).unwrap_or(0), self.uvs.get(i * 2 + 1).unwrap_or(0))
   }
@@ -132,14 +132,10 @@ pub fn Geometry::compute_tangents(self : Geometry) -> Geometry {
     }
   }
   for i in 0..<n {
-    let nv = self.vertex_normals.get(i).unwrap_or(Vec3::new(0, 0, 1))
+    let nv = self.vertex_normals.get(i).unwrap_or(Vec3(0, 0, 1))
     let mut t = tan[i].copy().sub_(nv.copy().mult_(nv.dot(tan[i])))
     if t.mag_sq() == 0 {
-      let seed = if nv.x.abs() < 0.9 {
-        Vec3::new(1, 0, 0)
-      } else {
-        Vec3::new(0, 1, 0)
-      }
+      let seed = if nv.x.abs() < 0.9 { Vec3(1, 0, 0) } else { Vec3(0, 1, 0) }
       t = seed.copy().sub_(nv.copy().mult_(nv.dot(seed)))
     }
     ignore(t.normalize_())
@@ -243,11 +239,7 @@ fn Geometry::stl_face_normals(self : Geometry) -> Array[Vec3] {
     let a = self.vertices[f.0]
     let u = self.vertices[f.1].copy().sub_(a)
     let v = self.vertices[f.2].copy().sub_(a)
-    Vec3::new(
-      u.y * v.z - u.z * v.y,
-      u.z * v.x - u.x * v.z,
-      u.x * v.y - u.y * v.x,
-    ).normalize_()
+    Vec3(u.y * v.z - u.z * v.y, u.z * v.x - u.x * v.z, u.x * v.y - u.y * v.x).normalize_()
   })
 }
 

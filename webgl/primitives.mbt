@@ -7,12 +7,12 @@ let pi : Double = 3.141592653589793
 ///|
 /// `plane|dx|dy`: a unit square in the XY plane.
 pub fn plane_geometry(detail_x : Int32, detail_y : Int32) -> Geometry {
-  let g = Geometry::new(detail_x~, detail_y~)
+  let g = Geometry(detail_x~, detail_y~)
   for i in 0..<=detail_y {
     let v = i.to_double() / detail_y.to_double()
     for j in 0..<=detail_x {
       let u = j.to_double() / detail_x.to_double()
-      g.vertices.push(Vec3::new(u - 0.5, v - 0.5, 0))
+      g.vertices.push(Vec3(u - 0.5, v - 0.5, 0))
       g.uvs.push(u)
       g.uvs.push(v)
     }
@@ -28,7 +28,7 @@ pub fn plane_geometry(detail_x : Int32, detail_y : Int32) -> Geometry {
 ///|
 /// `box|dx|dy`: a unit cube.
 pub fn box_geometry(detail_x : Int32, detail_y : Int32) -> Geometry {
-  let g = Geometry::new(detail_x~, detail_y~)
+  let g = Geometry(detail_x~, detail_y~)
   let cube = [
     [0, 4, 2, 6],
     [1, 3, 5, 7],
@@ -59,7 +59,7 @@ pub fn box_geometry(detail_x : Int32, detail_y : Int32) -> Geometry {
     for j in 0..<4 {
       let d = idx[j]
       g.vertices.push(
-        Vec3::new(
+        Vec3(
           ((d & 1) * 2 - 1).to_double() / 2,
           ((d & 2) - 1).to_double() / 2,
           ((d & 4) / 2 - 1).to_double() / 2,
@@ -82,7 +82,7 @@ pub fn box_geometry(detail_x : Int32, detail_y : Int32) -> Geometry {
 ///|
 /// `ellipsoid|dx|dy`: a unit sphere.
 pub fn ellipsoid_geometry(detail_x : Int32, detail_y : Int32) -> Geometry {
-  let g = Geometry::new(detail_x~, detail_y~)
+  let g = Geometry(detail_x~, detail_y~)
   for i in 0..<=detail_y {
     let v = i.to_double() / detail_y.to_double()
     let phi = pi * v - pi / 2
@@ -91,11 +91,7 @@ pub fn ellipsoid_geometry(detail_x : Int32, detail_y : Int32) -> Geometry {
     for j in 0..<=detail_x {
       let u = j.to_double() / detail_x.to_double()
       let theta = 2.0 * pi * u
-      let p = Vec3::new(
-        cos_phi * js_sin(theta),
-        sin_phi,
-        cos_phi * js_cos(theta),
-      )
+      let p = Vec3(cos_phi * js_sin(theta), sin_phi, cos_phi * js_cos(theta))
       g.vertices.push(p)
       g.vertex_normals.push(p)
       g.uvs.push(u)
@@ -156,13 +152,13 @@ fn truncated_cone(
       let ur = 2.0 * pi * u
       let sur = js_sin(ur)
       let cur = js_cos(ur)
-      g.vertices.push(Vec3::new(sur * ring, y, cur * ring))
+      g.vertices.push(Vec3(sur * ring, y, cur * ring))
       let n = if yy < 0 {
-        Vec3::new(0, -1, 0)
+        Vec3(0, -1, 0)
       } else if yy > detail_y && top_radius != 0 {
-        Vec3::new(0, 1, 0)
+        Vec3(0, 1, 0)
       } else {
-        Vec3::new(sur * cos_slant, sin_slant, cur * cos_slant)
+        Vec3(sur * cos_slant, sin_slant, cur * cos_slant)
       }
       g.vertex_normals.push(n)
       g.uvs.push(u)
@@ -221,7 +217,7 @@ pub fn cylinder_geometry(
   bottom_cap : Bool,
   top_cap : Bool,
 ) -> Geometry {
-  let g = Geometry::new(detail_x~, detail_y~)
+  let g = Geometry(detail_x~, detail_y~)
   truncated_cone(g, 1, 1, 1, detail_x, detail_y, bottom_cap, top_cap)
   if detail_x <= 24 && detail_y <= 16 {
     ignore(g.make_triangle_edges().edges_to_vertices())
@@ -237,7 +233,7 @@ pub fn cone_geometry(
   detail_y : Int32,
   cap : Bool,
 ) -> Geometry {
-  let g = Geometry::new(detail_x~, detail_y~)
+  let g = Geometry(detail_x~, detail_y~)
   truncated_cone(g, 1, 0, 1, detail_x, detail_y, cap, false)
   if detail_x <= 24 && detail_y <= 16 {
     ignore(g.make_triangle_edges().edges_to_vertices())
@@ -255,7 +251,7 @@ pub fn torus_geometry(
   detail_y : Int32,
 ) -> Geometry {
   let ratio = to_precision4(tube_ratio)
-  let g = Geometry::new(detail_x~, detail_y~)
+  let g = Geometry(detail_x~, detail_y~)
   for i in 0..<=detail_y {
     let v = i.to_double() / detail_y.to_double()
     let phi = 2.0 * pi * v
@@ -267,10 +263,8 @@ pub fn torus_geometry(
       let theta = 2.0 * pi * u
       let cos_t = js_cos(theta)
       let sin_t = js_sin(theta)
-      g.vertices.push(Vec3::new(r * cos_t, r * sin_t, ratio * sin_phi))
-      g.vertex_normals.push(
-        Vec3::new(cos_phi * cos_t, cos_phi * sin_t, sin_phi),
-      )
+      g.vertices.push(Vec3(r * cos_t, r * sin_t, ratio * sin_phi))
+      g.vertex_normals.push(Vec3(cos_phi * cos_t, cos_phi * sin_t, sin_phi))
       g.uvs.push(u)
       g.uvs.push(v)
     }
@@ -295,10 +289,10 @@ pub fn arc_geometry(
   mode : String,
   detail : Int32,
 ) -> Geometry {
-  let g = Geometry::new(detail_x=detail, detail_y=1)
+  let g = Geometry(detail_x=detail, detail_y=1)
   if js_fixed10(start) != js_fixed10(stop) {
     if mode == "pie" || mode == "undefined" {
-      g.vertices.push(Vec3::new(0.5, 0.5, 0))
+      g.vertices.push(Vec3(0.5, 0.5, 0))
       g.uvs.append([0.5, 0.5])
     }
     for i in 0..<=detail {
@@ -306,7 +300,7 @@ pub fn arc_geometry(
       let theta = (stop - start) * u + start
       let x = 0.5 + js_cos(theta) / 2
       let y = 0.5 + js_sin(theta) / 2
-      g.vertices.push(Vec3::new(x, y, 0))
+      g.vertices.push(Vec3(x, y, 0))
       g.uvs.append([x, y])
       if i < detail - 1 {
         g.faces.push((0, i + 1, i + 2))
@@ -342,12 +336,12 @@ pub fn arc_geometry(
 ///|
 /// p5's `rect|dx|dy` unit geometry.
 pub fn rect_geometry(detail_x : Int32, detail_y : Int32) -> Geometry {
-  let g = Geometry::new(detail_x~, detail_y~)
+  let g = Geometry(detail_x~, detail_y~)
   for i in 0..<=detail_y {
     let v = i.to_double() / detail_y.to_double()
     for j in 0..<=detail_x {
       let u = j.to_double() / detail_x.to_double()
-      g.vertices.push(Vec3::new(u, v, 0))
+      g.vertices.push(Vec3(u, v, 0))
       g.uvs.push(u)
       g.uvs.push(v)
     }
@@ -366,10 +360,10 @@ pub fn rect_geometry(detail_x : Int32, detail_y : Int32) -> Geometry {
 ///|
 /// p5's `tri` unit triangle.
 pub fn triangle_geometry() -> Geometry {
-  let g = Geometry::new()
-  g.vertices.push(Vec3::new(0, 0, 0))
-  g.vertices.push(Vec3::new(1, 0, 0))
-  g.vertices.push(Vec3::new(0, 1, 0))
+  let g = Geometry()
+  g.vertices.push(Vec3(0, 0, 0))
+  g.vertices.push(Vec3(1, 0, 0))
+  g.vertices.push(Vec3(0, 1, 0))
   g.edges.append([(0, 1), (1, 2), (2, 0)])
   g.faces.push((0, 1, 2))
   g.uvs.append([0, 0, 1, 0, 1, 1])
@@ -388,7 +382,7 @@ pub fn quad_geometry(
   detail_x : Int32,
   detail_y : Int32,
 ) -> Geometry {
-  let g = Geometry::new(detail_x~, detail_y~)
+  let g = Geometry(detail_x~, detail_y~)
   let x_res = 1.0 / (detail_x - 1).to_double()
   let y_res = 1.0 / (detail_y - 1).to_double()
   let (x1, y1, z1) = p1
@@ -406,7 +400,7 @@ pub fn quad_geometry(
       let l1y = (1.0 - pcty) * y2 + pcty * y3
       let l1z = (1.0 - pcty) * z2 + pcty * z3
       g.vertices.push(
-        Vec3::new(
+        Vec3(
           (1.0 - pctx) * l0x + pctx * l1x,
           (1.0 - pctx) * l0y + pctx * l1y,
           (1.0 - pctx) * l0z + pctx * l1z,

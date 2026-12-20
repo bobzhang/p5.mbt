@@ -90,7 +90,7 @@ pub fn Renderer3D::spot_light(
   s.spot_specular.append(s.specular_colors)
   s.spot_positions = s.spot_positions.copy()
   s.spot_positions.append([position.0, position.1, position.2])
-  let d = Vec3::new(direction.0, direction.1, direction.2).normalize_()
+  let d = Vec3(direction.0, direction.1, direction.2).normalize_()
   s.spot_directions = s.spot_directions.copy()
   s.spot_directions.append([d.x, d.y, d.z])
   s.spot_angle = s.spot_angle.copy()

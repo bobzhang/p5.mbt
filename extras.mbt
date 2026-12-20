@@ -46,7 +46,7 @@ priv struct GlAttrs {
 }
 
 ///|
-fn Extras::new() -> Extras {
+fn Extras::Extras() -> Extras {
   {
     outputs: None,
     text_output: false,
